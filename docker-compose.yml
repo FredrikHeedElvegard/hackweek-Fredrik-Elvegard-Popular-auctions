@@ -40,6 +40,7 @@ services:
       ConnectionStrings__Default: ${DB_CONNECTION_STRING}
       FRONTEND_URL: ${FRONTEND_URL}
       Clerk__AuthorizedParty: http://localhost:${FRONTEND_PORT}
+      Clerk__Authority: https://divine-phoenix-3082.clerk.accounts.dev
     depends_on:
       mssql-db:
         condition: service_healthy
