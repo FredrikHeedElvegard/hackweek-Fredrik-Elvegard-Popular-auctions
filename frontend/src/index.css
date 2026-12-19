@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+@theme {
+  --color-page: #e5ede1;
+  --color-ink: #1d3326;
+  --color-muted: #546658;
+  --color-accent: #2f7a3d;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink;
+  }
+  h1 {
+    @apply text-3xl font-bold;
+  }
+  h2 {
+    @apply text-xl font-semibold;
+  }
+}

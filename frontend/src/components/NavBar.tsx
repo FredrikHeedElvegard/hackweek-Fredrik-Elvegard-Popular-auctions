@@ -1,0 +1,41 @@
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
+import { Link } from "@tanstack/react-router";
+import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+
+export const NavBar = () => {
+  return (
+    <>
+      <nav className="bg-ink text-white shadow-md">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+          <Link to="/" className="text-lg font-bold">
+            Home
+          </Link>
+          <Link
+            to="/collection"
+            className="border-b-2 border-transparent py-1 hover:border-white aria-[current=page]:border-accent"
+          >
+            My collection
+          </Link>
+          <div className="ml-auto flex items-center gap-3">
+            <Show when="signed-out">
+              <SignInButton>
+                <button className="cursor-pointer rounded-lg px-4 py-2 font-semibold hover:bg-white/10">
+                  Sign in
+                </button>
+              </SignInButton>
+              <SignUpButton>
+                <button className="cursor-pointer rounded-lg bg-accent px-4 py-2 font-semibold hover:brightness-110">
+                  Sign up
+                </button>
+              </SignUpButton>
+            </Show>
+            <Show when="signed-in">
+              <UserButton />
+            </Show>
+          </div>
+        </div>
+      </nav>
+      <TanStackRouterDevtools />
+    </>
+  );
+};

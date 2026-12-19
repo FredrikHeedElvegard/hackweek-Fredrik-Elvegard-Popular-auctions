@@ -1,0 +1,21 @@
+# .NET (time-service, summary-service, report-web)
+bin/
+obj/
+.vs/
+*.user
+
+# React (frontend)
+node_modules/
+dist/
+build/
+coverage/
+npm-debug.log*
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
