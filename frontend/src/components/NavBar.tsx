@@ -16,6 +16,12 @@ export const NavBar = () => {
           >
             My collection
           </Link>
+          <Link
+            to="/dev"
+            className="border-b-2 border-transparent py-1 hover:border-white aria-[current=page]:border-accent"
+          >
+            Dev Checks
+          </Link>
           <div className="ml-auto flex items-center gap-3">
             <Show when="signed-out">
               <SignInButton>
