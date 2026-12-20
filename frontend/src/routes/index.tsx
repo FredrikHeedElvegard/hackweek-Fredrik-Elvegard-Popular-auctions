@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ItemFilters } from "../components/items/ItemFilters";
+import { ItemGrid } from "../components/items/ItemGrid";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: () => (
+    <>
+      <ItemFilters />
+      <ItemGrid />
+    </>
+  ),
 });
-
-function Index() {
-  return <div>Hello from index</div>;
-}

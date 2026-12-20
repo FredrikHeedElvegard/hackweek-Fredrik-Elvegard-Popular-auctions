@@ -7,8 +7,11 @@ export const NavBar = () => {
     <>
       <nav className="bg-ink text-white shadow-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <Link to="/" className="text-lg font-bold">
-            Home
+          <Link
+            to="/"
+            className="border-b-2 border-transparent py-1 hover:border-white aria-[current=page]:border-accent"
+          >
+            All items
           </Link>
           <Link
             to="/collection"
@@ -17,12 +20,19 @@ export const NavBar = () => {
             My collection
           </Link>
           <Link
+            to="/items/new"
+            className="border-b-2 border-transparent py-1 hover:border-white aria-[current=page]:border-accent"
+          >
+            Add Item
+          </Link>
+          <Link
             to="/dev"
             className="border-b-2 border-transparent py-1 hover:border-white aria-[current=page]:border-accent"
           >
             Dev Checks
           </Link>
           <div className="ml-auto flex items-center gap-3">
+            <h3>Current balance</h3>
             <Show when="signed-out">
               <SignInButton>
                 <button className="cursor-pointer rounded-lg px-4 py-2 font-semibold hover:bg-white/10">
