@@ -1,3 +1,4 @@
+using AuctionApi.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,8 +8,8 @@ namespace AuctionApi.Controllers;
 [Route("api/[controller]")]
 public class PingController : ControllerBase
 {
-    AuctionContext context;
-    public PingController(AuctionContext context)
+    AppDbContext context;
+    public PingController(AppDbContext context)
     {
         this.context = context;
     }

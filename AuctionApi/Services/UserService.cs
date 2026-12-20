@@ -1,4 +1,5 @@
 using AuctionApi.Dtos;
+using AuctionApi.Models;
 using AuctionApi.Repositories;
 
 namespace AuctionApi.Services;

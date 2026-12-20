@@ -3,6 +3,7 @@ using Scalar.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using AuctionApi;
+using AuctionApi.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,7 +24,7 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("is-admin", policy => policy.RequireClaim("role", "admin"));
 });
 
-builder.Services.AddDbContext<AuctionContext>(options =>
+builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services.AddCors(options =>
