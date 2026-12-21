@@ -29,7 +29,11 @@ public class UserService
                 ClerkId = clerkId,
                 UserName = displayName,
                 Balance = StartingBalance,
-                Items = await _seedItemClient.GetSeedItems(SeedItemCount)
+                Items = (await _seedItemClient.GetSeedItems(SeedItemCount)).Select(seedItem => new Item
+                {
+                    Title = seedItem.Title,
+                    ImageUrl = seedItem.ImageUrl
+                }).ToList()
             };
             await _userRepository.AddUser(user);
         }
