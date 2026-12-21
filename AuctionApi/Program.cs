@@ -4,8 +4,14 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using AuctionApi;
 using AuctionApi.Data;
+using AuctionApi.Repositories;
+using AuctionApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<SeedItemClient>();
 
 builder.Services
 .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

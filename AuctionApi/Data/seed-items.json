@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Charizard",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+    "category": "Pokémon"
+  },
+  {
+    "title": "Pikachu",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+    "category": "Pokémon"
+  },
+  {
+    "title": "Eevee",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
+    "category": "Pokémon"
+  },
+  {
+    "title": "Snorlax",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
+    "category": "Pokémon"
+  },
+  {
+    "title": "Mewtwo",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
+    "category": "Pokémon"
+  },
+  {
+    "title": "Sylveon",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png",
+    "category": "Pokémon"
+  },
+  {
+    "title": "Luke Skywalker",
+    "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/2/20/LukeTLJ.jpg",
+    "category": "Star Wars"
+  },
+  {
+    "title": "R2-D2",
+    "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/e/eb/ArtooTFA2-Fathead.png",
+    "category": "Star Wars"
+  },
+  {
+    "title": "Darth Vader",
+    "imageUrl": "https://vignette.wikia.nocookie.net/fr.starwars/images/3/32/Dark_Vador.jpg",
+    "category": "Star Wars"
+  },
+  {
+    "title": "Leia Organa",
+    "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/f/fc/Leia_Organa_TLJ.png",
+    "category": "Star Wars"
+  },
+  {
+    "title": "Chewbacca",
+    "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/4/48/Chewbacca_TLJ.png",
+    "category": "Star Wars"
+  },
+  {
+    "title": "Yoda",
+    "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/d/d6/Yoda_SWSB.png",
+    "category": "Star Wars"
+  },
+  {
+    "title": "Mona Lisa",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Mona_Lisa.jpg/640px-Mona_Lisa.jpg",
+    "category": "Artwork"
+  },
+  {
+    "title": "Lamborghini Huracán EVO",
+    "imageUrl": "https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/facelift_2019/model_detail/huracan/evo/2022/10_06/over/hura_evo_over_01_m.jpg",
+    "category": "Car"
+  },
+  {
+    "title": "Orange-collar shorthair cat",
+    "imageUrl": "https://img.magnific.com/free-photo/portrait-beautiful-purebred-pussycat-with-shorthair-orange-collar-neck-sitting-floor-reacting-camera-flash-scared-looking-light-indoor_8353-12551.jpg?w=740&q=80",
+    "category": "Animal"
+  },
+  {
+    "title": "Ferrari SF90 Stradale",
+    "imageUrl": "https://media.wired.com/photos/5ceeed5b0bdd96c34c6174a3/1:1/w_1800,h_1800,c_limit/01_Ferrari_SF90_03.jpg",
+    "category": "Car"
+  },
+  {
+    "title": "A perfectly ordinary stick",
+    "imageUrl": "https://static.vecteezy.com/system/resources/thumbnails/049/226/352/small/natural-stick-lying-on-the-ground-in-a-forest-png.png",
+    "category": "Nature"
+  },
+  {
+    "title": "3-carat diamond ring",
+    "imageUrl": "https://cdn-media.glamira.com/media/product/newgeneration/view/1/sku/Queen-3crt/diamond/diamond-Brillant_AA/stone2/diamond-Brillant_AAA/alloycolour/yellow.jpg",
+    "category": "Jewelry"
+  }
+]
