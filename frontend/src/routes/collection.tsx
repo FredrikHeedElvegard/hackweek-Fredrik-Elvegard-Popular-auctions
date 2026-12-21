@@ -1,12 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ItemFilters } from "../components/items/ItemFilters";
 import { ItemGrid } from "../components/items/ItemGrid";
+import { useMe } from "../customHooks/useMe";
+import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@clerk/react";
 
 export const Route = createFileRoute("/collection")({
-  component: () => (
+  component: CollectionPage,
+});
+
+function CollectionPage() {
+  const { isSuccess: isMeSuccess } = useMe();
+
+  const { getToken, isSignedIn } = useAuth();
+
+  const { data, isLoading, error, isSuccess } = useQuery({
+    queryKey: ["myItems"],
+    queryFn: async () => {
+      const token = await getToken();
+      if (!token) throw new Error("No token available");
+      return fetchMyItems(token);
+    },
+    enabled: !!isSignedIn && !!isMeSuccess,
+    staleTime: Infinity,
+  });
+
+  if (isLoading) return <div>Loading...</div>;
+  if (error)
+    return (
+      <div>
+        Error: {error instanceof Error ? error.message : "Unknown error"}
+      </div>
+    );
+  if (!isSuccess)
+    return <div>Retrieval of collection failed for an unknown reason</div>;
+
+  return (
     <>
       <ItemFilters />
       <ItemGrid />
     </>
-  ),
-});
+  );
+}
