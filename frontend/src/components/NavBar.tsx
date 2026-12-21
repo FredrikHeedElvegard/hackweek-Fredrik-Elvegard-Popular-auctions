@@ -53,10 +53,16 @@ export const NavBar = () => {
             Dev Checks
           </Link>
           <div className="ml-auto flex items-center gap-3">
-            <h3>{!isSignedIn && "Not signed in"}</h3>
+            <h3>{!isSignedIn && "Sign in to see balance"}</h3>
             <h3>{isLoading && "Loading balance..."}</h3>
             <h3>{error && "Error: " + error.message}</h3>
-            <h3>{data && !error && !isLoading && isSignedIn && `Balance: ${data.balance}`}</h3>
+            <h3>
+              {data &&
+                !error &&
+                !isLoading &&
+                isSignedIn &&
+                `Balance: ${data.balance} kr`}
+            </h3>
             <Show when="signed-out">
               <SignInButton>
                 <button className="cursor-pointer rounded-lg px-4 py-2 font-semibold hover:bg-white/10">
