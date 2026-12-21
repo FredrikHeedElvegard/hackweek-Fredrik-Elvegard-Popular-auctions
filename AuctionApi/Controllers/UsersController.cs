@@ -21,7 +21,16 @@ namespace AuctionApi.Controllers
         [HttpGet("me")]
         public async Task<ActionResult<MeDto>> GetMe()
         {
-            throw new NotImplementedException();
+            var clerkId = User.FindFirst("sub")?.Value;
+            var displayName = User.FindFirst("username")?.Value;
+
+            if (clerkId == null || displayName == null)
+            {
+                return Unauthorized();
+            }
+
+            var meDto = await _userService.GetMeAsync(clerkId, displayName);
+            return Ok(meDto);
         }
     }
 }
