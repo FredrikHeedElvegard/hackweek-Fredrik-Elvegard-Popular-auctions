@@ -10,7 +10,7 @@ export const Route = createFileRoute("/collection")({
 });
 
 function CollectionPage() {
-  const { isSuccess: isMeSuccess } = useMe();
+  /*  const { isSuccess: isMeSuccess } = useMe();
 
   const { getToken, isSignedIn } = useAuth();
 
@@ -25,6 +25,8 @@ function CollectionPage() {
     staleTime: Infinity,
   });
 
+  if (!isSignedIn) return <div>Please sign in to view your collection</div>;
+
   if (isLoading) return <div>Loading...</div>;
   if (error)
     return (
@@ -33,7 +35,7 @@ function CollectionPage() {
       </div>
     );
   if (!isSuccess)
-    return <div>Retrieval of collection failed for an unknown reason</div>;
+    return <div>Retrieval of collection failed for an unknown reason</div>; */
 
   return (
     <>
