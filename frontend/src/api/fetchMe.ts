@@ -6,7 +6,7 @@ export type Me = {
 };
 
 export const fetchMe = async (token: string): Promise<Me> => {
-  const res = await fetch(`${API_URL}me`, {
+  const res = await fetch(`${API_URL}users/me`, {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) throw new Error(`Failed to load user (${res.status})`);
