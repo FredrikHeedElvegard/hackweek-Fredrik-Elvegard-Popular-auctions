@@ -19,10 +19,22 @@ public class UserService
     // Used by GET /users/me
     public async Task<MeDto> GetMeAsync(string clerkId, string displayName)
     {
-        throw new NotImplementedException();
+        User? user = await _userRepository.TryFindUser(clerkId);
+        if (user == null)
+        {
+            user = new User
+            {
+                ClerkId = clerkId,
+                UserName = displayName,
+                Balance = StartingBalance
+            };
+            await AddUserSeedItems(user);
+            await _userRepository.AddUser(user);
+        }
+        return new MeDto(user.UserName, user.Balance);
     }
 
-    private async Task GiveSeedItemsAsync(User user)
+    private async Task AddUserSeedItems(User user)
     {
         throw new NotImplementedException();
     }
