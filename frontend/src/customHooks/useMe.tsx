@@ -16,5 +16,5 @@ export const useMe = () => {
     staleTime: Infinity,
   });
 
-  return { data, isLoading, error, isSuccess };
+  return { data, isLoading, error, isSuccess, isSignedIn };
 };
