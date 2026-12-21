@@ -11,7 +11,7 @@ public class SeedItemClient
         _httpClient = httpClient;
     }
 
-    public async Task<List<Item>> GetSeedItems()
+    public async Task<List<Item>> GetSeedItems(int seedItemCount)
     {
         /*  var response = await _httpClient.GetAsync("https://raw.githubusercontent.com/ClerkieHQ/hackweek-projects/main/popular-auctions/seed-items.json");
          response.EnsureSuccessStatusCode();

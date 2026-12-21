@@ -10,10 +10,12 @@ public class UserService
     private const int SeedItemCount = 3;
 
     private readonly UserRepository _userRepository;
+    private readonly SeedItemClient _seedItemClient;
 
-    public UserService(UserRepository userRepository)
+    public UserService(UserRepository userRepository, SeedItemClient seedItemClient)
     {
         _userRepository = userRepository;
+        _seedItemClient = seedItemClient;
     }
 
     // Used by GET /users/me
@@ -26,16 +28,12 @@ public class UserService
             {
                 ClerkId = clerkId,
                 UserName = displayName,
-                Balance = StartingBalance
+                Balance = StartingBalance,
+                Items = await _seedItemClient.GetSeedItems(SeedItemCount)
             };
-            await AddUserSeedItems(user);
             await _userRepository.AddUser(user);
         }
         return new MeDto(user.UserName, user.Balance);
     }
 
-    private async Task AddUserSeedItems(User user)
-    {
-        throw new NotImplementedException();
-    }
 }
