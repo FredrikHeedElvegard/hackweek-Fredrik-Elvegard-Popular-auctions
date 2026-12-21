@@ -13,7 +13,7 @@ export const useMe = () => {
       return fetchMe(token);
     },
     enabled: !!isSignedIn,
-    staleTime: 0,
+    staleTime: Infinity,
   });
 
   return { data, isLoading, error, isSuccess };
