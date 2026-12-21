@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ItemFilters } from "../components/items/ItemFilters";
 import { ItemGrid } from "../components/items/ItemGrid";
-import { useMe } from "../customHooks/useMe";
+/* import { useMe } from "../customHooks/useMe";
 import { useQuery } from "@tanstack/react-query";
-import { useAuth } from "@clerk/react";
+import { useAuth } from "@clerk/react"; */
 
 export const Route = createFileRoute("/collection")({
   component: CollectionPage,
