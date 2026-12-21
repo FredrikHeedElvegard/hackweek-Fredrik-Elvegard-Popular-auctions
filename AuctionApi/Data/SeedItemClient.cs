@@ -15,12 +15,18 @@ public class SeedItemClient
         _seedItems = JsonSerializer.Deserialize<List<SeedItem>>(json,
             new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
     }
-    public async Task<List<Item>> GetSeedItems(int seedItemCount)
+    public async Task<List<SeedItem>> GetSeedItems(int seedItemCount)
     {
-        /*  var response = await _httpClient.GetAsync("https://raw.githubusercontent.com/ClerkieHQ/hackweek-projects/main/popular-auctions/seed-items.json");
-         response.EnsureSuccessStatusCode();
-         var seedItems = await response.Content.ReadFromJsonAsync<List<Item>>();
-         return seedItems ?? new List<Item>(); */
+        var random = new Random();
+        var selectedSeedItems = new List<SeedItem>();
+
+        for (int i = 0; i < seedItemCount; i++)
+        {
+            int index = random.Next(_seedItems.Count);
+            selectedSeedItems.Add(_seedItems[index]);
+        }
+
+        return selectedSeedItems;
     }
 
 }
