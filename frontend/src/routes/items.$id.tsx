@@ -1,36 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MockBox } from "../components/MockBox";
-import { AuctionSummary } from "../components/auction/AuctionSummary";
-import { BidHistory } from "../components/auction/BidHistory";
-import { StartAuctionForm } from "../components/auction/StartAuctionForm";
-import { BidPanel } from "../components/auction/BidPanel";
-import { PopularityInfo } from "../components/items/PopularityInfo";
 import { useQuery } from "@tanstack/react-query";
+import { fetchMyItem as fetchDetailedItem } from "../api/fetchMyItem";
 
 export const Route = createFileRoute("/items/$id")({
-  component: () => ItemDetails({ id: "1" }),
+  component: () => ItemDetails(),
 });
 
-const ItemDetails = ({ id }: { id: string }) => {
-  const { data, isLoading, error, isSuccess } = useQuery({
-    queryKey: ["myItem"],
-    queryFn: fetchMyItem,
+const ItemDetails = () => {
+  const { id } = Route.useParams();
+  const {
+    data: item,
+    isLoading,
+    error,
+    isSuccess,
+  } = useQuery({
+    queryKey: ["detailedItem", id],
+    queryFn: async () => fetchDetailedItem(id),
     staleTime: Infinity,
   });
 
-  return (
-    <div className="grid grid-cols-2 gap-6">
-      <MockBox name="Popularity frame">
-        <MockBox name="Item picture" className="aspect-square" />
-      </MockBox>
-      <div className="flex flex-col gap-3">
-        <MockBox name="Title, owner, likes" className="h-20" />
-        <PopularityInfo />
-        <AuctionSummary />
-        <BidHistory />
-        <BidPanel />
-        <StartAuctionForm />
+  if (isLoading) return <div>Loading...</div>;
+  if (error)
+    return (
+      <div>
+        Error: {error instanceof Error ? error.message : "Unknown error"}
       </div>
-    </div>
+    );
+  if (!isSuccess)
+    return <div>Retrieval of item failed for an unknown reason</div>;
+
+  return (
+    <>
+      <div key={item.id}>
+        <h3>{item.title}</h3>
+        <p>{"Owner: " + item.ownerName}</p>
+        <img src={item.imageUrl} alt={item.title} width={500} />
+        <p>Auctions: {item.auctionSummary ? "In Auction" : "Not in Auction"}</p>
+      </div>
+    </>
   );
 };
