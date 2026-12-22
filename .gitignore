@@ -15,6 +15,7 @@ npm-debug.log*
 .env
 .env.*
 !.env.example
+azuredatabaseconnectionstring.txt
 
 # OS / editor
 .DS_Store

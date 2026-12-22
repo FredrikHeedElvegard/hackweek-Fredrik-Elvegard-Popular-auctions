@@ -1,0 +1,56 @@
+using AuctionApi.Dtos;
+using AuctionApi.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace AuctionApi.Controllers;
+
+[ApiController]
+[Route("api/items")]
+public class ItemsController : ControllerBase
+{
+    private readonly ItemService _itemService;
+
+    public ItemsController(ItemService itemService)
+    {
+        _itemService = itemService;
+    }
+
+    // GET api/items
+    [HttpGet]
+    public async Task<ActionResult<List<ItemCardDto>>> GetAll()
+    {
+        throw new NotImplementedException();
+    }
+
+    // GET api/items/mine
+    [HttpGet("mine")]
+    [Authorize]
+    public async Task<ActionResult<List<ItemCardDto>>> GetMine()
+    {
+        throw new NotImplementedException();
+    }
+
+    // GET api/items/5
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<ItemDetailsDto>> GetById(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    // POST api/items/5/like
+    [HttpPost("{id:int}/like")]
+    [Authorize]
+    public async Task<IActionResult> Like(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    // DELETE api/items/5/like
+    [HttpDelete("{id:int}/like")]
+    [Authorize]
+    public async Task<IActionResult> Unlike(int id)
+    {
+        throw new NotImplementedException();
+    }
+}
