@@ -1,17 +1,19 @@
 import { Link } from "@tanstack/react-router";
-import { MockBox } from "../MockBox";
-import { AuctionSummary } from "../auction/AuctionSummary";
-import { PopularityInfo } from "./PopularityInfo";
+import type { Item } from "../../types/item";
 
-export const ItemCard = () => (
-  <Link to="/items/$id" params={{ id: "1" }}>
-    <MockBox name="PopularityFrame">
-      <MockBox name="ItemCard">
-        <h3>Title of the item</h3>
-        <div className="aspect-square bg-gray-200 mb-2" />
-        <AuctionSummary />
-        <PopularityInfo />
-      </MockBox>
-    </MockBox>
-  </Link>
-);
+export const ItemCard = ({ item }: { item: Item }) => {
+  return (
+    <>
+      <Link to="/items/$id" params={{ id: item.id }}>
+        <div key={item.id}>
+          <h3>{item.title}</h3>
+          <p>{"Owner: " + item.ownerName}</p>
+          <img src={item.imageUrl} alt={item.title} width={200} />
+          <p>
+            Auctions: {item.auctionSummary ? "In Auction" : "Not in Auction"}
+          </p>
+        </div>
+      </Link>
+    </>
+  );
+};

@@ -5,9 +5,20 @@ import { BidHistory } from "../components/auction/BidHistory";
 import { StartAuctionForm } from "../components/auction/StartAuctionForm";
 import { BidPanel } from "../components/auction/BidPanel";
 import { PopularityInfo } from "../components/items/PopularityInfo";
+import { useQuery } from "@tanstack/react-query";
 
 export const Route = createFileRoute("/items/$id")({
-  component: () => (
+  component: () => ItemDetails({ id: "1" }),
+});
+
+const ItemDetails = ({ id }: { id: string }) => {
+  const { data, isLoading, error, isSuccess } = useQuery({
+    queryKey: ["myItem"],
+    queryFn: fetchMyItem,
+    staleTime: Infinity,
+  });
+
+  return (
     <div className="grid grid-cols-2 gap-6">
       <MockBox name="Popularity frame">
         <MockBox name="Item picture" className="aspect-square" />
@@ -21,5 +32,5 @@ export const Route = createFileRoute("/items/$id")({
         <StartAuctionForm />
       </div>
     </div>
-  ),
-});
+  );
+};

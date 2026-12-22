@@ -3,6 +3,7 @@ import { ItemFilters } from "../components/items/ItemFilters";
 import { ItemGrid } from "../components/items/ItemGrid";
 import { useQuery } from "@tanstack/react-query";
 import { fetchAllItems } from "../api/fetchAllItems";
+import { ItemCard } from "../components/items/ItemCard";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
@@ -29,18 +30,9 @@ function IndexPage() {
     <>
       {data &&
         data.length !== 0 &&
-        data.map((item) => (
-          <div key={item.id}>
-            <h3>{item.title}</h3>
-            <p>{"Owner: " + item.ownerName}</p>
-            <img src={item.imageUrl} alt={item.title} width={200} />
-            <p>
-              Auctions: {item.auctionSummary ? "In Auction" : "Not in Auction"}
-            </p>
-          </div>
-        ))}
+        data.map((item) => <ItemCard item={item} />)}
       {data && data.length === 0 && (
-        <div>You have no items in your collection</div>
+        <div>There are no items yet on this website</div>
       )}
       <ItemFilters />
       <ItemGrid />

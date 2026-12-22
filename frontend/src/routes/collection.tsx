@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ItemFilters } from "../components/items/ItemFilters";
-import { ItemGrid } from "../components/items/ItemGrid";
 import { useMe } from "../customHooks/useMe";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@clerk/react";
 import { fetchMyItems } from "../api/fetchMyItems";
+import { ItemCard } from "../components/items/ItemCard";
 
 export const Route = createFileRoute("/collection")({
   component: CollectionPage,
@@ -42,21 +42,11 @@ function CollectionPage() {
     <>
       {data &&
         data.length !== 0 &&
-        data.map((item) => (
-          <div key={item.id}>
-            <h3>{item.title}</h3>
-            <p>{"Owner: " + item.ownerName}</p>
-            <img src={item.imageUrl} alt={item.title} width={200} />
-            <p>
-              Auctions: {item.auctionSummary ? "In Auction" : "Not in Auction"}
-            </p>
-          </div>
-        ))}
+        data.map((item) => <ItemCard item={item} />)}
       {data && data.length === 0 && (
         <div>You have no items in your collection</div>
       )}
       <ItemFilters />
-      <ItemGrid />
     </>
   );
 }
