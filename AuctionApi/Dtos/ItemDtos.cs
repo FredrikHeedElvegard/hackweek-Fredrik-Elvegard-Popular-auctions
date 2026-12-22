@@ -19,7 +19,7 @@ public record ItemDetailsDto(
     string OwnerName,
     int Popularity,
     int LikeCount,
-    AuctionSummaryDto? Auction,
+    AuctionSummaryDto? AuctionSummary,
     bool IsMine,
     bool LikedByMe
 );

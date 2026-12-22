@@ -3,10 +3,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-page: #e5ede1;
-  --color-ink: #1d3326;
-  --color-muted: #546658;
-  --color-accent: #2f7a3d;
+  --color-page: #fff7ed;
+  --color-ink: #431407;
+  --color-muted: #7c5a48;
+  --color-accent: #c2410c;
+  --color-frame: #ea580c;
+  --color-auction: #fbbf24;
 }
 
 @layer base {

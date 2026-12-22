@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ItemFilters } from "../components/items/ItemFilters";
-import { ItemGrid } from "../components/items/ItemGrid";
 import { useQuery } from "@tanstack/react-query";
 import { fetchAllItems } from "../api/fetchAllItems";
 import { ItemCard } from "../components/items/ItemCard";
@@ -28,14 +26,16 @@ function IndexPage() {
 
   return (
     <>
-      {data &&
-        data.length !== 0 &&
-        data.map((item) => <ItemCard item={item} />)}
+      {data && data.length !== 0 && (
+        <div className="grid grid-cols-4 gap-6">
+          {data.map((item) => (
+            <ItemCard key={item.id} item={item} />
+          ))}
+        </div>
+      )}
       {data && data.length === 0 && (
         <div>There are no items yet on this website</div>
       )}
-      <ItemFilters />
-      <ItemGrid />
     </>
   );
 }
