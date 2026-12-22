@@ -23,7 +23,7 @@ public class ItemRepository
             .Include(i => i.Owner)
             .ToListAsync();
     }
-    
+
     public async Task<List<Item>> GetAllItems()
     {
         return await _dbContext
@@ -32,5 +32,15 @@ public class ItemRepository
             .Include(i => i.Likes)
             .Include(i => i.Owner)
             .ToListAsync();
+    }
+    
+    public async Task<Item?> GetItemById(int itemId)
+    {
+        return await _dbContext
+            .Items
+            .Include(i => i.Auctions)
+            .Include(i => i.Likes)
+            .Include(i => i.Owner)
+            .FirstOrDefaultAsync(i => i.Id == itemId);
     }
 }

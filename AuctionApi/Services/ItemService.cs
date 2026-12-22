@@ -35,7 +35,22 @@ public class ItemService
     // GET api/items/5: clerkId is null for visitors who aren't signed in
     public async Task<ItemDetailsDto?> GetByIdAsync(int itemId, string? clerkId)
     {
-        throw new NotImplementedException();
+        var item = await _itemRepository.GetItemById(itemId);
+        if(item == null)
+            return null;
+        var isMine = clerkId != null && item.Owner.ClerkId == clerkId;
+        bool likedByMe = item.Likes.FirstOrDefault(l => l.User.ClerkId == clerkId) != null;
+        return new ItemDetailsDto(
+            itemId,
+            item.Title,
+            item.ImageUrl,
+            item.Owner.UserName,
+            item.Likes.Count,
+            item.Likes.Count,
+            GetAuctionSummary(item),
+            isMine,
+            likedByMe
+        );
     }
 
     // POST api/items/5/like: false if the item or user doesn't exist
@@ -50,7 +65,7 @@ public class ItemService
         throw new NotImplementedException();
     }
 
-    private static ItemCardDto ToCardDto(Item item, Auction? auction)
+    private static ItemCardDto ToCardDto(Item item, AuctionSummaryDto? auctionSummary)
     {
         return new ItemCardDto(
             item.Id,
@@ -59,9 +74,7 @@ public class ItemService
             item.Owner.UserName,
             item.Likes.Count,
             item.Likes.Count,
-            auction != null
-                ? new AuctionSummaryDto(auction.Id, auction.CurrentBid, auction.EndsAt)
-                : null
+            auctionSummary
         );
     }
 
@@ -70,19 +83,24 @@ public class ItemService
         var itemDtos = new List<ItemCardDto>();
         foreach (var item in items)
         {
-            var currentAuction = item.Auctions.LastOrDefault();
-            if (currentAuction != null && currentAuction.EndsAt < DateTime.UtcNow)
-            {
-                currentAuction = null;
-            }
-            var itemDto = ToCardDto(item, currentAuction);
+            var itemDto = ToCardDto(item, GetAuctionSummary(item));
             itemDtos.Add(itemDto);
         }
         return itemDtos;
     }
 
-    private static ItemDetailsDto ToDetailsDto(Item item)
+    private static AuctionSummaryDto? GetAuctionSummary(Item item)
     {
-        throw new NotImplementedException();
+        var currentAuction = item.Auctions.LastOrDefault();
+        if (currentAuction == null)
+            return null;
+        if (currentAuction.EndsAt < DateTime.UtcNow)
+            return null;
+
+        return new AuctionSummaryDto(
+            currentAuction.Id,
+            currentAuction.CurrentBid,
+            currentAuction.EndsAt
+        );
     }
 }

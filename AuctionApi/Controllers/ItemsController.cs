@@ -41,7 +41,13 @@ public class ItemsController : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ItemDetailsDto>> GetById(int id)
     {
-        throw new NotImplementedException();
+        string? clerkId = User.FindFirst("sub")?.Value;
+        var itemDetailsDto = await _itemService.GetByIdAsync(id, clerkId);
+        if (itemDetailsDto == null)
+        {
+            return NotFound();
+        }
+        return itemDetailsDto;
     }
 
     // POST api/items/5/like
