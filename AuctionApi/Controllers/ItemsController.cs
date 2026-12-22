@@ -28,7 +28,13 @@ public class ItemsController : ControllerBase
     [Authorize]
     public async Task<ActionResult<List<ItemCardDto>>> GetMine()
     {
-        throw new NotImplementedException();
+        string? clerkId = User.FindFirst("sub")?.Value;
+        if(clerkId == null)
+        {
+            return Unauthorized();
+        }
+
+        return await _itemService.GetMineAsync(clerkId);
     }
 
     // GET api/items/5

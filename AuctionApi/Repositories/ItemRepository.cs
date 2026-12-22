@@ -1,18 +1,24 @@
 using System;
 using AuctionApi.Data;
+using AuctionApi.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace AuctionApi.Repositories;
 
 public class ItemRepository
 {
     AppDbContext _dbContext;
+
     public ItemRepository(AppDbContext dbContext)
     {
         _dbContext = dbContext;
     }
 
-    public AppDbContext Context()
+    public async Task<List<Item>> GetItemsByOwnerIncludeAuctions(string clerkId)
     {
-        return _dbContext;
+        return await _dbContext
+            .Items.Where(i => i.Owner.ClerkId == clerkId)
+            .Include(i => i.Auctions)
+            .ToListAsync();
     }
 }

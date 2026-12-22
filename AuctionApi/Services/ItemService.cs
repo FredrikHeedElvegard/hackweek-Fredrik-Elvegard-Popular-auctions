@@ -25,11 +25,20 @@ public class ItemService
     // GET api/items/mine: empty list if the user doesn't exist yet
     public async Task<List<ItemCardDto>> GetMineAsync(string clerkId)
     {
-        var items = await _itemRepository
-            .Context()
-            .Items.Where(i => i.Owner.ClerkId == clerkId)
-            .ToListAsync();
-        return items.Select(i => ToCardDto(i)).ToList();
+        var items = await _itemRepository.GetItemsByOwnerIncludeAuctions(clerkId);
+
+        var itemDtos = new List<ItemCardDto>();
+        foreach (var item in items)
+        {
+            var currentAuction = item.Auctions.LastOrDefault();
+            if (currentAuction != null && currentAuction.EndsAt < DateTime.UtcNow)
+            {
+                currentAuction = null;
+            }
+            var itemDto = ToCardDto(item, currentAuction);
+            itemDtos.Add(itemDto);
+        }
+        return itemDtos;
     }
 
     // GET api/items/5: clerkId is null for visitors who aren't signed in
@@ -50,7 +59,7 @@ public class ItemService
         throw new NotImplementedException();
     }
 
-    private static ItemCardDto ToCardDto(Item item)
+    private static ItemCardDto ToCardDto(Item item, Auction? auction)
     {
         return new ItemCardDto(
             item.Id,
@@ -59,7 +68,9 @@ public class ItemService
             item.Owner.UserName,
             item.Likes.Count,
             item.Likes.Count,
-            null
+            auction != null
+                ? new AuctionSummaryDto(auction.Id, auction.CurrentBid, auction.EndsAt)
+                : null
         );
     }
 

@@ -1,11 +1,6 @@
 namespace AuctionApi.Dtos;
 
-public record AuctionSummaryDto(
-    int Id,
-    int? LatestBid,
-    DateTime EndsAt,
-    bool IsLive
-);
+public record AuctionSummaryDto(int Id, int? LatestBid, DateTime EndsAt);
 
 public record ItemCardDto(
     int Id,
