@@ -14,11 +14,13 @@ public class ItemRepository
         _dbContext = dbContext;
     }
 
-    public async Task<List<Item>> GetItemsByOwnerIncludeAuctions(string clerkId)
+    public async Task<List<Item>> GetItemsByOwner(string clerkId)
     {
         return await _dbContext
             .Items.Where(i => i.Owner.ClerkId == clerkId)
             .Include(i => i.Auctions)
+            .Include(i=> i.Likes)
+            .Include(i => i.Owner)
             .ToListAsync();
     }
 }

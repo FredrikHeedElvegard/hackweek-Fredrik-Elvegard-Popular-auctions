@@ -25,7 +25,7 @@ public class ItemService
     // GET api/items/mine: empty list if the user doesn't exist yet
     public async Task<List<ItemCardDto>> GetMineAsync(string clerkId)
     {
-        var items = await _itemRepository.GetItemsByOwnerIncludeAuctions(clerkId);
+        var items = await _itemRepository.GetItemsByOwner(clerkId);
 
         var itemDtos = new List<ItemCardDto>();
         foreach (var item in items)
