@@ -14,6 +14,8 @@ builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ItemRepository>();
 builder.Services.AddScoped<ItemService>();
+builder.Services.AddScoped<AuctionRepository>();
+builder.Services.AddScoped<AuctionService>();
 
 builder
     .Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

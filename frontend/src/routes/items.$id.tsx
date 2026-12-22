@@ -12,7 +12,7 @@ export const Route = createFileRoute("/items/$id")({
 const ItemDetails = () => {
   const { id } = Route.useParams();
 
-    const { item, isLoading, error, isSuccess } = useItemDetails(id);
+  const { item, isLoading, error, isSuccess } = useItemDetails(id);
 
   if (isLoading) return <div>Loading...</div>;
   if (error)
@@ -46,7 +46,9 @@ const ItemDetails = () => {
         </p>
         <BidHistory />
         <BidPanel />
-        <StartAuctionForm />
+        {item.isMine && !item.auctionSummary && (
+          <StartAuctionForm itemId={item.id} />
+        )}
       </div>
     </div>
   );
