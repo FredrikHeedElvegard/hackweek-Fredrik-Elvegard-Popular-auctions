@@ -19,7 +19,17 @@ public class ItemRepository
         return await _dbContext
             .Items.Where(i => i.Owner.ClerkId == clerkId)
             .Include(i => i.Auctions)
-            .Include(i=> i.Likes)
+            .Include(i => i.Likes)
+            .Include(i => i.Owner)
+            .ToListAsync();
+    }
+    
+    public async Task<List<Item>> GetAllItems()
+    {
+        return await _dbContext
+            .Items
+            .Include(i => i.Auctions)
+            .Include(i => i.Likes)
             .Include(i => i.Owner)
             .ToListAsync();
     }

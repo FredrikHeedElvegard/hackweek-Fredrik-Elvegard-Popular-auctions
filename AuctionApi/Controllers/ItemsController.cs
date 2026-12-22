@@ -20,7 +20,7 @@ public class ItemsController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<List<ItemCardDto>>> GetAll()
     {
-        throw new NotImplementedException();
+        return await _itemService.GetAllAsync();
     }
 
     // GET api/items/mine
@@ -29,7 +29,7 @@ public class ItemsController : ControllerBase
     public async Task<ActionResult<List<ItemCardDto>>> GetMine()
     {
         string? clerkId = User.FindFirst("sub")?.Value;
-        if(clerkId == null)
+        if (clerkId == null)
         {
             return Unauthorized();
         }

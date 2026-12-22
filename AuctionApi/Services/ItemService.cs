@@ -19,7 +19,9 @@ public class ItemService
     // GET api/items: everyone, sorted by popularity
     public async Task<List<ItemCardDto>> GetAllAsync()
     {
-        throw new NotImplementedException();
+        var items = await _itemRepository.GetAllItems();
+
+        return ToCardDtos(items);
     }
 
     // GET api/items/mine: empty list if the user doesn't exist yet
@@ -27,18 +29,7 @@ public class ItemService
     {
         var items = await _itemRepository.GetItemsByOwner(clerkId);
 
-        var itemDtos = new List<ItemCardDto>();
-        foreach (var item in items)
-        {
-            var currentAuction = item.Auctions.LastOrDefault();
-            if (currentAuction != null && currentAuction.EndsAt < DateTime.UtcNow)
-            {
-                currentAuction = null;
-            }
-            var itemDto = ToCardDto(item, currentAuction);
-            itemDtos.Add(itemDto);
-        }
-        return itemDtos;
+        return ToCardDtos(items);
     }
 
     // GET api/items/5: clerkId is null for visitors who aren't signed in
@@ -74,7 +65,23 @@ public class ItemService
         );
     }
 
-    private static ItemDetailsDto ToDetailsDto(Item item, int? currentUserId)
+    private static List<ItemCardDto> ToCardDtos(List<Item> items)
+    {
+        var itemDtos = new List<ItemCardDto>();
+        foreach (var item in items)
+        {
+            var currentAuction = item.Auctions.LastOrDefault();
+            if (currentAuction != null && currentAuction.EndsAt < DateTime.UtcNow)
+            {
+                currentAuction = null;
+            }
+            var itemDto = ToCardDto(item, currentAuction);
+            itemDtos.Add(itemDto);
+        }
+        return itemDtos;
+    }
+
+    private static ItemDetailsDto ToDetailsDto(Item item)
     {
         throw new NotImplementedException();
     }
