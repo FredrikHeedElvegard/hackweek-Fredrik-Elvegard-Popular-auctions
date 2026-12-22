@@ -9,7 +9,7 @@ public record ItemCardDto(
     string OwnerName,
     int Popularity,
     int LikeCount,
-    AuctionSummaryDto? Auction
+    AuctionSummaryDto? AuctionSummary
 );
 
 public record ItemDetailsDto(
