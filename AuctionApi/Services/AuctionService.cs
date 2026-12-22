@@ -1,0 +1,86 @@
+using AuctionApi.Dtos;
+using AuctionApi.Models;
+using AuctionApi.Repositories;
+
+namespace AuctionApi.Services;
+
+public enum AuctionError
+{
+    None,
+    NotFound,
+    NotOwner,
+    AlreadyLive,
+    AuctionEnded,
+    BidTooLow,
+    InsufficientBalance,
+    OwnItem,
+}
+
+public record AuctionResult(AuctionError Error, AuctionSummaryDto? Auction = null);
+
+public class AuctionService
+{
+    private readonly AuctionRepository _auctionRepository;
+    private readonly ItemRepository _itemRepository;
+    private readonly UserRepository _userRepository;
+
+    public AuctionService(
+        AuctionRepository auctionRepository,
+        ItemRepository itemRepository,
+        UserRepository userRepository
+    )
+    {
+        _auctionRepository = auctionRepository;
+        _itemRepository = itemRepository;
+        _userRepository = userRepository;
+    }
+
+    // POST api/items/5/auction
+    public async Task<AuctionResult> StartAuctionAsync(
+        int itemId,
+        string clerkId,
+        StartAuctionRequest request
+    )
+    {
+        var item = await _itemRepository.GetItemById(itemId);
+        if (item == null)
+            return new AuctionResult(AuctionError.NotFound);
+        if (item.Owner.ClerkId != clerkId)
+            return new AuctionResult(AuctionError.NotOwner);
+        if (item.Auctions.Any(a => a.EndsAt > DateTime.UtcNow))
+            return new AuctionResult(AuctionError.AlreadyLive);
+        item.Auctions.Add(
+            new Auction
+            {
+                EndsAt = DateTime.UtcNow.AddMinutes(request.DurationMinutes),
+                StartPrice = request.StartPrice,
+            }
+        );
+        await _auctionRepository.SaveChangesAsync();
+        var auction = item.Auctions.Last();
+        return new AuctionResult(AuctionError.None, ToSummaryDto(auction));
+    }
+
+    // POST api/auctions/12/bids
+    // Takes the coins from the bidder, refunds the previous highest bidder
+    public async Task<AuctionResult> PlaceBidAsync(
+        int auctionId,
+        string clerkId,
+        PlaceBidRequest request
+    )
+    {
+        throw new NotImplementedException();
+    }
+
+    // Settle-on-read: ItemService calls this for each auction it loads.
+    // If ended and not settled: winner gets the item, seller gets the coins.
+    public async Task SettleIfEndedAsync(Auction auction)
+    {
+        throw new NotImplementedException();
+    }
+
+    public static AuctionSummaryDto ToSummaryDto(Auction auction)
+    {
+        return new AuctionSummaryDto(auction.Id, null, auction.EndsAt);
+    }
+}

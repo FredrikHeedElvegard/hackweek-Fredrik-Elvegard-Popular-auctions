@@ -1,16 +1,20 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchMe } from "../api/fetchMe";
 import { useAuth } from "@clerk/react";
 
 export const useMe = () => {
   const { getToken, isSignedIn } = useAuth();
+  const queryClient = useQueryClient();
 
   const { data, isLoading, error, isSuccess } = useQuery({
     queryKey: ["me"],
     queryFn: async () => {
       const token = await getToken();
       if (!token) throw new Error("No token available");
-      return fetchMe(token);
+      const data = await fetchMe(token);
+      queryClient.invalidateQueries({ queryKey: ["allItems"] });
+      queryClient.invalidateQueries({ queryKey: ["myItems"] });
+      return data;
     },
     enabled: !!isSignedIn,
     staleTime: Infinity,
