@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@clerk/react";
 import { fetchMyItems } from "../api/fetchMyItems";
 import { ItemCard } from "../components/items/ItemCard";
+import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 
 export const Route = createFileRoute("/collection")({
   component: CollectionPage,
@@ -25,6 +26,8 @@ function CollectionPage() {
     staleTime: Infinity,
   });
 
+  const { auctionSummaries, nowMsSince1970 } = useAuctionSummaries(data);
+
   if (!isSignedIn) return <div>Please sign in to view your collection</div>;
 
   if (isLoading) return <div>Loading...</div>;
@@ -42,7 +45,16 @@ function CollectionPage() {
       {data && data.length !== 0 && (
         <div className="grid grid-cols-4 gap-6">
           {data.map((item) => (
-            <ItemCard key={item.id} item={item} />
+            <ItemCard
+              key={item.id}
+              item={item}
+              auctionSummary={
+                auctionSummaries?.find(
+                  (summary) => summary.itemId === item.id,
+                ) ?? null
+              }
+              nowMsSince1970={nowMsSince1970}
+            />
           ))}
         </div>
       )}

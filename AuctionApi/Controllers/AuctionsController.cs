@@ -18,11 +18,12 @@ public class AuctionsController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<AuctionSummaryDtoNew>> GetAuctionSummaries(
-        AuctionSummariesRequest request
+        [FromQuery] List<int> itemIds
     )
     {
-        var result = await _auctionService.GetAuctionSummariesAsync(request.ItemIds);
+        var result = await _auctionService.GetAuctionSummariesAsync(itemIds);
 
         return Ok(result);
     }

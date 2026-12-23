@@ -5,6 +5,8 @@ import { BidPanel } from "../components/auction/BidPanel";
 import { StartAuctionForm } from "../components/auction/StartAuctionForm";
 import { useItemDetails } from "../customHooks/useItemDetails";
 import { AuctionSummary } from "../components/auction/AuctionSummary";
+import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
+import type { ItemDetails } from "../types/item";
 
 export const Route = createFileRoute("/items/$id")({
   component: () => ItemDetails(),
@@ -15,6 +17,10 @@ const ItemDetails = () => {
   const id = Number(idParam);
 
   const { item, isLoading, error, isSuccess } = useItemDetails(id);
+
+  const { auctionSummaries, nowMsSince1970 } = useAuctionSummaries(
+    item ? [item] : undefined,
+  );
 
   if (isLoading) return <div>Loading...</div>;
   if (error)
@@ -43,7 +49,18 @@ const ItemDetails = () => {
           <p>{"Likes: " + item.likeCount}</p>
         </div>
         <PopularityInfo />
-        <AuctionSummary auctionSummary={item.auctionSummary} />
+        <AuctionSummary
+          auctionSummary={
+            auctionSummaries
+              ? auctionSummaries.length > 0
+                ? auctionSummaries[0].itemId == id
+                  ? auctionSummaries[0]
+                  : null
+                : null
+              : null
+          }
+          nowMsSince1970={nowMsSince1970}
+        />
         <BidHistory />
         <BidPanel />
         {item.isMine && !item.auctionSummary && (

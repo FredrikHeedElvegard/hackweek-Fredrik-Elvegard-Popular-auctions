@@ -9,6 +9,7 @@
   --color-accent: #c2410c;
   --color-frame: #ea580c;
   --color-auction: #fbbf24;
+  --color-notlive: #d6dad4;
 }
 
 @layer base {

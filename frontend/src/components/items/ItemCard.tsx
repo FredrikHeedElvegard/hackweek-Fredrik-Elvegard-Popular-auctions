@@ -1,8 +1,19 @@
 import { Link } from "@tanstack/react-router";
-import type { Item } from "../../types/item";
+import type {
+  AuctionSummary as AuctionSummaryType,
+  Item,
+} from "../../types/item";
 import { AuctionSummary } from "../auction/AuctionSummary";
 
-export const ItemCard = ({ item }: { item: Item }) => {
+export const ItemCard = ({
+  item,
+  auctionSummary,
+  nowMsSince1970,
+}: {
+  item: Item;
+  auctionSummary: AuctionSummaryType | null;
+        nowMsSince1970: number;
+}) => {
   const borderColor = "border-frame"; // Default border color
 
   return (
@@ -18,7 +29,7 @@ export const ItemCard = ({ item }: { item: Item }) => {
         alt={item.title}
         className="h-48 w-full object-contain"
       />
-      <AuctionSummary auctionSummary={item.auctionSummary} />
+      <AuctionSummary auctionSummary={auctionSummary} nowMsSince1970={nowMsSince1970} />
     </Link>
   );
 };

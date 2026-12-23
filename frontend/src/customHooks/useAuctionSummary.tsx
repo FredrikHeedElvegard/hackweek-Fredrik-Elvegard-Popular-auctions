@@ -1,40 +1,43 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { fetchAuctionSummaries } from "../api/fetchAuctionSummaries.ts";
+import { fetchAuctionSummaries } from "../api/fetchAuctionSummaries";
 import type { Item } from "../types/item.ts";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
-export const useAuctionSummaries = (items: Item[]) => {
+export const useAuctionSummaries = (items: Item[] | undefined) => {
   const queryClient = useQueryClient();
+  const [nowMsSince1970, setNow] = useState(() => Date.now());
+
+  const itemIds =
+    items && items.length > 0 ? items.map((item) => item.id) : null;
 
   const {
     data: auctionSummaries,
-    isLoading,
-    error,
-    isSuccess,
+    isLoading: isLoadingAuctions,
+    error: errorAuctions,
+    isSuccess: isSuccessAuctions,
   } = useQuery({
-    queryKey: ["auctionSummaries"],
+    queryKey: ["auctionSummaries", itemIds],
     queryFn: async () => {
-      const itemIds = items.map((item) => item.id);
-      return fetchAuctionSummaries(itemIds);
+      return fetchAuctionSummaries(itemIds!);
     },
     staleTime: Infinity,
+    enabled: itemIds !== null,
   });
 
   useEffect(() => {
     const timer = setInterval(() => {
       queryClient.invalidateQueries({ queryKey: ["auctionSummaries"] });
-      /*  for (const item of items) {
-        const itemId = item.id;
-        queryClient.invalidateQueries({
-          queryKey: ["detailedItem", itemId],
-        });
-      }
-
-      queryClient.invalidateQueries({ queryKey: ["allItems"] });
-      queryClient.invalidateQueries({ queryKey: ["myItems"] }); */
+      queryClient.invalidateQueries({ queryKey: ["detailedItem"] });
+      setNow(Date.now());
     }, 1000);
     return () => clearInterval(timer);
   }, []);
 
-  return { auctionSummaries, isLoading, error, isSuccess };
+  return {
+    auctionSummaries,
+    nowMsSince1970,
+    isLoadingAuctions,
+    errorAuctions,
+    isSuccessAuctions,
+  };
 };

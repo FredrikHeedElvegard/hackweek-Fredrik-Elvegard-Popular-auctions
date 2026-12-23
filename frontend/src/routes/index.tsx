@@ -15,9 +15,7 @@ function IndexPage() {
     staleTime: Infinity,
   });
 
-  const now = useAuctionSummaries(/* data || [] */);
-
-  console.log("Now:", now);
+  const { auctionSummaries, nowMsSince1970 } = useAuctionSummaries(data);
 
   if (isLoading) return <div>Loading...</div>;
   if (error)
@@ -34,7 +32,16 @@ function IndexPage() {
       {data && data.length !== 0 && (
         <div className="grid grid-cols-4 gap-6">
           {data.map((item) => (
-            <ItemCard key={item.id} item={item} />
+            <ItemCard
+              key={item.id}
+              item={item}
+              auctionSummary={
+                auctionSummaries?.find(
+                  (summary) => summary.itemId === item.id,
+                ) ?? null
+              }
+              nowMsSince1970={nowMsSince1970}
+            />
           ))}
         </div>
       )}
