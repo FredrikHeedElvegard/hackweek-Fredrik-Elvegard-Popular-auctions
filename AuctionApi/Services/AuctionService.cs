@@ -91,6 +91,11 @@ public class AuctionService
 
     public static AuctionSummaryDtoNew ToSummaryDtoNew(Auction auction)
     {
-        return new AuctionSummaryDtoNew(auction.Id, auction.ItemId, null, auction.EndsAt);
+        return new AuctionSummaryDtoNew(
+            auction.Id,
+            auction.ItemId,
+            auction.CurrentBid,
+            auction.EndsAt
+        );
     }
 }

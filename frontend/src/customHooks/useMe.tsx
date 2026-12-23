@@ -14,6 +14,7 @@ export const useMe = () => {
       const data = await fetchMe(token);
       queryClient.invalidateQueries({ queryKey: ["allItems"] });
       queryClient.invalidateQueries({ queryKey: ["myItems"] });
+      queryClient.invalidateQueries({ queryKey: ["detailedItem"] });
       return data;
     },
     enabled: !!isSignedIn,

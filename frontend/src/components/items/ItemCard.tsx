@@ -12,7 +12,7 @@ export const ItemCard = ({
 }: {
   item: Item;
   auctionSummary: AuctionSummaryType | null;
-        nowMsSince1970: number;
+  nowMsSince1970: number;
 }) => {
   const borderColor = "border-frame"; // Default border color
 
@@ -29,7 +29,11 @@ export const ItemCard = ({
         alt={item.title}
         className="h-48 w-full object-contain"
       />
-      <AuctionSummary auctionSummary={auctionSummary} nowMsSince1970={nowMsSince1970} />
+      <AuctionSummary
+        auctionSummary={auctionSummary}
+        nowMsSince1970={nowMsSince1970}
+        isSingleItemPage={false}
+      />
     </Link>
   );
 };

@@ -7,6 +7,7 @@ import { useItemDetails } from "../customHooks/useItemDetails";
 import { AuctionSummary } from "../components/auction/AuctionSummary";
 import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 import type { ItemDetails } from "../types/item";
+import { useMe } from "../customHooks/useMe";
 
 export const Route = createFileRoute("/items/$id")({
   component: () => ItemDetails(),
@@ -15,6 +16,8 @@ export const Route = createFileRoute("/items/$id")({
 const ItemDetails = () => {
   const { id: idParam } = Route.useParams();
   const id = Number(idParam);
+
+  const { data: meData, isSuccess: isMeInfoSuccess } = useMe();
 
   const { item, isLoading, error, isSuccess } = useItemDetails(id);
 
@@ -60,9 +63,19 @@ const ItemDetails = () => {
               : null
           }
           nowMsSince1970={nowMsSince1970}
+          isSingleItemPage={true}
         />
+        {!item.isMine &&
+          auctionSummaries &&
+          auctionSummaries[0] &&
+          isMeInfoSuccess && (
+            <BidPanel
+              auctionId={auctionSummaries[0].id}
+              latestBid={auctionSummaries[0].latestBid}
+              meData={meData!}
+            />
+          )}
         <BidHistory />
-        <BidPanel />
         {item.isMine && !item.auctionSummary && (
           <StartAuctionForm itemId={item.id} />
         )}
