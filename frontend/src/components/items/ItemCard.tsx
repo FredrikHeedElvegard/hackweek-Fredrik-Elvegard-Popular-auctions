@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { Item } from "../../types/item";
+import { AuctionSummary } from "../auction/AuctionSummary";
 
 export const ItemCard = ({ item }: { item: Item }) => {
   const borderColor = "border-frame"; // Default border color
@@ -17,9 +18,7 @@ export const ItemCard = ({ item }: { item: Item }) => {
         alt={item.title}
         className="h-48 w-full object-contain"
       />
-      <p className="mt-auto rounded-lg bg-auction p-2 text-center">
-        {item.auctionSummary ? "In Auction" : "Not in Auction"}
-      </p>
+      <AuctionSummary auctionSummary={item.auctionSummary} />
     </Link>
   );
 };

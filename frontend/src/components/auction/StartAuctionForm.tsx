@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 
 export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
   const [startPrice, setStartPrice] = useState("100");
-  const [durationMinutes, setDurationMinutes] = useState("60");
+  const [durationMinutes, setDurationMinutes] = useState("1");
 
   const { getToken } = useAuth();
   const queryClient = useQueryClient();

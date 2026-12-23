@@ -4,6 +4,7 @@ import { BidHistory } from "../components/auction/BidHistory";
 import { BidPanel } from "../components/auction/BidPanel";
 import { StartAuctionForm } from "../components/auction/StartAuctionForm";
 import { useItemDetails } from "../customHooks/useItemDetails";
+import { AuctionSummary } from "../components/auction/AuctionSummary";
 
 export const Route = createFileRoute("/items/$id")({
   component: () => ItemDetails(),
@@ -42,9 +43,7 @@ const ItemDetails = () => {
           <p>{"Likes: " + item.likeCount}</p>
         </div>
         <PopularityInfo />
-        <p className="rounded-lg bg-auction p-2 text-center">
-          {item.auctionSummary ? "In Auction" : "Not in Auction"}
-        </p>
+        <AuctionSummary auctionSummary={item.auctionSummary} />
         <BidHistory />
         <BidPanel />
         {item.isMine && !item.auctionSummary && (
