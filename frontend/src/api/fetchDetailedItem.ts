@@ -3,7 +3,7 @@ import type { ItemDetails } from "../types/item";
 const API_URL = import.meta.env.VITE_API_URL;
 
 export const fetchDetailedItem = async (
-  id: string,
+  id: number,
   token: string | null,
 ): Promise<ItemDetails> => {
   const res = await fetch(`${API_URL}items/${id}`, {

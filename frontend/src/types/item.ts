@@ -1,11 +1,11 @@
 export type AuctionSummary = {
-  id: string;
+  id: number;
   latestBid: number | null;
   endsAt: string;
 };
 
 export type Item = {
-  id: string;
+  id: number;
   title: string;
   imageUrl: string;
   ownerName: string;
@@ -15,7 +15,7 @@ export type Item = {
 };
 
 export type ItemDetails = {
-  id: string;
+  id: number;
   title: string;
   imageUrl: string;
   ownerName: string;

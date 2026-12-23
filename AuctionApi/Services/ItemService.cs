@@ -36,7 +36,7 @@ public class ItemService
     public async Task<ItemDetailsDto?> GetByIdAsync(int itemId, string? clerkId)
     {
         var item = await _itemRepository.GetItemById(itemId);
-        if(item == null)
+        if (item == null)
             return null;
         var isMine = clerkId != null && item.Owner.ClerkId == clerkId;
         bool likedByMe = item.Likes.FirstOrDefault(l => l.User.ClerkId == clerkId) != null;
@@ -53,30 +53,7 @@ public class ItemService
         );
     }
 
-    // POST api/items/5/like: false if the item or user doesn't exist
-    public async Task<bool> LikeAsync(int itemId, string clerkId)
-    {
-        throw new NotImplementedException();
-    }
-
-    // DELETE api/items/5/like
-    public async Task<bool> UnlikeAsync(int itemId, string clerkId)
-    {
-        throw new NotImplementedException();
-    }
-
-    private static ItemCardDto ToCardDto(Item item, AuctionSummaryDto? auctionSummary)
-    {
-        return new ItemCardDto(
-            item.Id,
-            item.Title,
-            item.ImageUrl,
-            item.Owner.UserName,
-            item.Likes.Count,
-            item.Likes.Count,
-            auctionSummary
-        );
-    }
+    // POST api/items/5/like: false if the item or user doesn't exis
 
     private static List<ItemCardDto> ToCardDtos(List<Item> items)
     {
@@ -102,5 +79,29 @@ public class ItemService
             currentAuction.CurrentBid,
             currentAuction.EndsAt
         );
+    }
+
+    private static ItemCardDto ToCardDto(Item item, AuctionSummaryDto? auctionSummary)
+    {
+        return new ItemCardDto(
+            item.Id,
+            item.Title,
+            item.ImageUrl,
+            item.Owner.UserName,
+            item.Likes.Count,
+            item.Likes.Count,
+            auctionSummary
+        );
+    }
+
+    public async Task<bool> LikeAsync(int itemId, string clerkId)
+    {
+        throw new NotImplementedException();
+    }
+
+    // DELETE api/items/5/like
+    public async Task<bool> UnlikeAsync(int itemId, string clerkId)
+    {
+        throw new NotImplementedException();
     }
 }

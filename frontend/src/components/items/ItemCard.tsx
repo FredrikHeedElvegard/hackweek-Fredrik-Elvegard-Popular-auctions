@@ -7,7 +7,7 @@ export const ItemCard = ({ item }: { item: Item }) => {
   return (
     <Link
       to="/items/$id"
-      params={{ id: item.id }}
+      params={{ id: item.id.toString() }}
       className={`flex flex-col gap-2 rounded-xl border-10 p-3 ${borderColor}`}
     >
       <h3 className="truncate text-lg font-semibold">{item.title}</h3>

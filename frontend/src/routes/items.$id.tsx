@@ -10,7 +10,8 @@ export const Route = createFileRoute("/items/$id")({
 });
 
 const ItemDetails = () => {
-  const { id } = Route.useParams();
+  const { id: idParam } = Route.useParams();
+  const id = Number(idParam);
 
   const { item, isLoading, error, isSuccess } = useItemDetails(id);
 

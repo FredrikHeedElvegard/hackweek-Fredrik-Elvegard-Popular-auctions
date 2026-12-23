@@ -2,7 +2,7 @@ import { useAuth } from "@clerk/react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchDetailedItem } from "../api/fetchDetailedItem";
 
-export const useItemDetails = (id: string) => {
+export const useItemDetails = (id: number) => {
   const { getToken } = useAuth();
 
   const {

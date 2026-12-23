@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { startAuction } from "../../api/startAuction.ts";
 import { toast } from "react-toastify";
 
-export const StartAuctionForm = ({ itemId }: { itemId: string }) => {
+export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
   const [startPrice, setStartPrice] = useState("100");
   const [durationMinutes, setDurationMinutes] = useState("60");
 

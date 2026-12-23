@@ -8,7 +8,7 @@ export type StartAuctionRequest = {
 };
 
 export const startAuction = async (
-  itemId: string,
+  itemId: number,
   request: StartAuctionRequest,
   token: string,
 ): Promise<AuctionSummary> => {
