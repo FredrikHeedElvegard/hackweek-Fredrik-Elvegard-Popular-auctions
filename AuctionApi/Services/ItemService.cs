@@ -8,18 +8,20 @@ namespace AuctionApi.Services;
 public class ItemService
 {
     private readonly ItemRepository _itemRepository;
-    private readonly UserRepository _userRepository;
+    private readonly AuctionService _auctionService;
 
-    public ItemService(ItemRepository itemRepository, UserRepository userRepository)
+    public ItemService(ItemRepository itemRepository, AuctionService auctionService)
     {
         _itemRepository = itemRepository;
-        _userRepository = userRepository;
+        _auctionService = auctionService;
     }
 
     // GET api/items: everyone, sorted by popularity
     public async Task<List<ItemCardDto>> GetAllAsync()
     {
         var items = await _itemRepository.GetAllItems();
+        foreach (var item in items)
+            await _auctionService.SettleIfEndedAsync(item.Auctions.LastOrDefault());
 
         return ToCardDtos(items);
     }
@@ -28,6 +30,8 @@ public class ItemService
     public async Task<List<ItemCardDto>> GetMineAsync(string clerkId)
     {
         var items = await _itemRepository.GetItemsByOwner(clerkId);
+        foreach (var item in items)
+            await _auctionService.SettleIfEndedAsync(item.Auctions.LastOrDefault());
 
         return ToCardDtos(items);
     }
@@ -38,6 +42,9 @@ public class ItemService
         var item = await _itemRepository.GetItemById(itemId);
         if (item == null)
             return null;
+
+        await _auctionService.SettleIfEndedAsync(item.Auctions.LastOrDefault());
+
         var isMine = clerkId != null && item.Owner.ClerkId == clerkId;
         bool likedByMe = item.Likes.FirstOrDefault(l => l.User.ClerkId == clerkId) != null;
         return new ItemDetailsDto(

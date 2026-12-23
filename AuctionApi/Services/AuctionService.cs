@@ -110,9 +110,16 @@ public class AuctionService
 
     // Settle-on-read: ItemService calls this for each auction it loads.
     // If ended and not settled: winner gets the item, seller gets the coins.
-    public async Task SettleIfEndedAsync(Auction auction)
+    public async Task SettleIfEndedAsync(Auction? auction)
     {
-        throw new NotImplementedException();
+        if (auction == null)
+            return;
+
+        if (auction.CurrentBid == null)
+        {
+            auction.IsSettled = true;
+            return;
+        }
     }
 
     public static AuctionSummaryDto ToSummaryDto(Auction auction)
