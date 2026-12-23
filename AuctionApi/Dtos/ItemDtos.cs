@@ -2,6 +2,8 @@ namespace AuctionApi.Dtos;
 
 public record AuctionSummaryDto(int Id, int? LatestBid, DateTime EndsAt);
 
+public record AuctionSummaryDtoNew(int Id, int itemId, int? LatestBid, DateTime EndsAt);
+
 public record ItemCardDto(
     int Id,
     string Title,

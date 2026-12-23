@@ -35,7 +35,12 @@ public class AuctionService
         _userRepository = userRepository;
     }
 
-    // POST api/items/5/auction
+    public async Task<List<AuctionSummaryDtoNew>> GetAuctionSummariesAsync(List<int> itemIds)
+    {
+        var auctions = await _auctionRepository.GetActiveAuctionsByItemIds(itemIds);
+        return auctions.Select(a => ToSummaryDtoNew(a)).ToList();
+    }
+
     public async Task<AuctionResult> StartAuctionAsync(
         int itemId,
         string clerkId,
@@ -82,5 +87,10 @@ public class AuctionService
     public static AuctionSummaryDto ToSummaryDto(Auction auction)
     {
         return new AuctionSummaryDto(auction.Id, null, auction.EndsAt);
+    }
+
+    public static AuctionSummaryDtoNew ToSummaryDtoNew(Auction auction)
+    {
+        return new AuctionSummaryDtoNew(auction.Id, auction.ItemId, null, auction.EndsAt);
     }
 }

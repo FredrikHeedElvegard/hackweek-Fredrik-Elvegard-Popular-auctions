@@ -17,6 +17,16 @@ public class AuctionsController : ControllerBase
         _auctionService = auctionService;
     }
 
+    [HttpGet]
+    public async Task<ActionResult<AuctionSummaryDtoNew>> GetAuctionSummaries(
+        AuctionSummariesRequest request
+    )
+    {
+        var result = await _auctionService.GetAuctionSummariesAsync(request.ItemIds);
+
+        return Ok(result);
+    }
+
     [HttpPost("items/{itemId:int}")]
     public async Task<ActionResult<AuctionSummaryDto>> StartAuction(
         int itemId,

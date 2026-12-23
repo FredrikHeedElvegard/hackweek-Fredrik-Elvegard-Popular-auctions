@@ -1,5 +1,7 @@
 using System;
 using AuctionApi.Data;
+using AuctionApi.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace AuctionApi.Repositories;
 
@@ -15,5 +17,12 @@ public class AuctionRepository
     public async Task SaveChangesAsync()
     {
         await _dbContext.SaveChangesAsync();
+    }
+
+    public async Task<List<Auction>> GetActiveAuctionsByItemIds(List<int> itemIds)
+    {
+        return await _dbContext
+            .Auctions.Where(a => itemIds.Contains(a.ItemId) && a.EndsAt > DateTime.UtcNow)
+            .ToListAsync();
     }
 }
