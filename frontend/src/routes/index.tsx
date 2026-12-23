@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { fetchAllItems } from "../api/fetchAllItems";
 import { ItemCard } from "../components/items/ItemCard";
+import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
@@ -13,6 +14,10 @@ function IndexPage() {
     queryFn: fetchAllItems,
     staleTime: Infinity,
   });
+
+  const now = useAuctionSummaries(/* data || [] */);
+
+  console.log("Now:", now);
 
   if (isLoading) return <div>Loading...</div>;
   if (error)
