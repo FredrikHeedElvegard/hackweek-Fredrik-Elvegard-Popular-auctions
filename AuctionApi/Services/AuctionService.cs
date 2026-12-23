@@ -98,7 +98,7 @@ public class AuctionService
 
         await _auctionRepository.SaveChangesAsync();
 
-        return new AuctionResult(AuctionError.None);
+        return new AuctionResult(AuctionError.None, ToSummaryDto(auction));
     }
 
     // Settle-on-read: ItemService calls this for each auction it loads.

@@ -34,11 +34,13 @@ public class AuctionsController : ControllerBase
         StartAuctionRequest request
     )
     {
-        var result = await _auctionService.StartAuctionAsync(
-            itemId,
-            User.FindFirst("sub")?.Value!,
-            request
-        );
+        string? clerkId = User.FindFirst("sub")?.Value;
+        if (clerkId == null)
+        {
+            return Unauthorized();
+        }
+
+        var result = await _auctionService.StartAuctionAsync(itemId, clerkId, request);
         return result.Error switch
         {
             AuctionError.None => Ok(result.Auction),
@@ -55,6 +57,23 @@ public class AuctionsController : ControllerBase
         PlaceBidRequest request
     )
     {
-        throw new NotImplementedException();
+        string? clerkId = User.FindFirst("sub")?.Value;
+        if (clerkId == null)
+        {
+            return Unauthorized();
+        }
+
+        var result = await _auctionService.PlaceBidAsync(auctionId, clerkId, request);
+        return result.Error switch
+        {
+            AuctionError.None => Ok(result.Auction),
+            AuctionError.OwnItem => Forbid(),
+            AuctionError.AuctionEnded => BadRequest(),
+            AuctionError.BidTooLow => Forbid(),
+            AuctionError.NotFound => NotFound(),
+            AuctionError.NotOwner => Forbid(),
+            AuctionError.InsufficientBalance => Forbid(),
+            _ => StatusCode(500, new { error = "Unexpected error" }),
+        };
     }
 }
