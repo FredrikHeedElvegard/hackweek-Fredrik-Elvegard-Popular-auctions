@@ -1,6 +1,7 @@
 using AuctionApi.Dtos;
 using AuctionApi.Models;
 using AuctionApi.Repositories;
+using Microsoft.AspNetCore.Mvc;
 
 namespace AuctionApi.Services;
 
@@ -74,7 +75,30 @@ public class AuctionService
         PlaceBidRequest request
     )
     {
-        throw new NotImplementedException();
+        var auction = await _auctionRepository.GetAuctionWithOwner(auctionId);
+        var user = await _userRepository.TryFindUser(clerkId);
+        if (auction == null)
+            return new AuctionResult(AuctionError.NotFound);
+        if (user == null)
+            return new AuctionResult(AuctionError.NotFound);
+        if (user.Id == auction.Item.Owner.Id)
+            return new AuctionResult(AuctionError.OwnItem);
+        if (auction.EndsAt <= DateTime.UtcNow)
+            return new AuctionResult(AuctionError.AuctionEnded);
+        if (request.Amount <= 0)
+            return new AuctionResult(AuctionError.BidTooLow);
+        if (auction.CurrentBid != null && request.Amount <= auction.CurrentBid)
+            return new AuctionResult(AuctionError.BidTooLow);
+        if (user.Balance < request.Amount)
+            return new AuctionResult(AuctionError.InsufficientBalance);
+
+        auction.CurrentBid = request.Amount;
+        auction.CurrentBidder = user;
+        auction.CurrentBidderId = user.Id;
+
+        await _auctionRepository.SaveChangesAsync();
+
+        return new AuctionResult(AuctionError.None);
     }
 
     // Settle-on-read: ItemService calls this for each auction it loads.

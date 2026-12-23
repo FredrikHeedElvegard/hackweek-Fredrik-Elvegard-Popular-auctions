@@ -25,4 +25,12 @@ public class AuctionRepository
             .Auctions.Where(a => itemIds.Contains(a.ItemId) && a.EndsAt > DateTime.UtcNow)
             .ToListAsync();
     }
+
+    public async Task<Auction?> GetAuctionWithOwner(int auctionId)
+    {
+        return await _dbContext
+            .Auctions.Include(a => a.Item)
+                .ThenInclude(i => i.Owner)
+            .FirstOrDefaultAsync(a => a.Id == auctionId);
+    }
 }
