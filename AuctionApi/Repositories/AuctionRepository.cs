@@ -26,10 +26,10 @@ public class AuctionRepository
             .ToListAsync();
     }
 
-    public async Task<Auction?> GetAuctionWithOwner(int auctionId)
+    public async Task<Auction?> GetAuctionWithOwnerAndBids(int auctionId)
     {
         return await _dbContext
-            .Auctions.Include(a => a.Item)
+            .Auctions.Include(a=> a.Bids).Include(a => a.Item)
                 .ThenInclude(i => i.Owner)
             .FirstOrDefaultAsync(a => a.Id == auctionId);
     }

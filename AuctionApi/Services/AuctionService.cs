@@ -75,7 +75,7 @@ public class AuctionService
         PlaceBidRequest request
     )
     {
-        var auction = await _auctionRepository.GetAuctionWithOwner(auctionId);
+        var auction = await _auctionRepository.GetAuctionWithOwnerAndBids(auctionId);
         var user = await _userRepository.TryFindUser(clerkId);
         if (auction == null)
             return new AuctionResult(AuctionError.NotFound);
@@ -92,9 +92,15 @@ public class AuctionService
         if (user.Balance < request.Amount)
             return new AuctionResult(AuctionError.InsufficientBalance);
 
+        if (auction.CurrentBidder != null)
+        {
+            auction.CurrentBidder.Balance += auction.CurrentBid!.Value;
+        }
+        user.Balance -= request.Amount;
         auction.CurrentBid = request.Amount;
         auction.CurrentBidder = user;
         auction.CurrentBidderId = user.Id;
+        auction.Bids.Add(new Bid { Amount = request.Amount, User = user });
 
         await _auctionRepository.SaveChangesAsync();
 
