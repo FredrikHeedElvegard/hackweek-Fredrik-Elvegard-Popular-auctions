@@ -5,7 +5,8 @@ namespace AuctionApi.Data;
 
 public class AppDbContext : DbContext
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options) { }
 
     public DbSet<User> Users => Set<User>();
     public DbSet<Item> Items => Set<Item>();
@@ -15,16 +16,20 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<User>()
-            .HasIndex(u => u.ClerkId)
-            .IsUnique();
+        modelBuilder.Entity<User>().HasIndex(u => u.ClerkId).IsUnique();
 
-        modelBuilder.Entity<Item>()
+        modelBuilder
+            .Entity<Item>()
             .HasOne(i => i.Owner)
             .WithMany(u => u.Items)
             .OnDelete(DeleteBehavior.Restrict);
 
-        modelBuilder.Entity<Like>()
-            .HasKey(l => new { l.UserId, l.ItemId });
+        modelBuilder.Entity<Like>().HasKey(l => new { l.UserId, l.ItemId });
+
+        modelBuilder
+            .Entity<Auction>()
+            .HasIndex(a => a.ItemId)
+            .IsUnique()
+            .HasFilter("[IsSettled] = 0");
     }
 }

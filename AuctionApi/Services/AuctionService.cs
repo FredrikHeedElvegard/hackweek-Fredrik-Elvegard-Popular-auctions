@@ -53,8 +53,9 @@ public class AuctionService
             return new AuctionResult(AuctionError.NotFound);
         if (item.Owner.ClerkId != clerkId)
             return new AuctionResult(AuctionError.NotOwner);
-        if (item.Auctions.Any(a => a.EndsAt > DateTime.UtcNow))
+        if (item.Auctions.Any(a => a.EndsAt > DateTime.UtcNow || a.IsSettled == false))
             return new AuctionResult(AuctionError.AlreadyLive);
+
         item.Auctions.Add(
             new Auction
             {

@@ -52,7 +52,9 @@ namespace AuctionApi.Migrations
 
                     b.HasIndex("CurrentBidderId");
 
-                    b.HasIndex("ItemId");
+                    b.HasIndex("ItemId")
+                        .IsUnique()
+                        .HasFilter("[IsSettled] = 0");
 
                     b.ToTable("Auctions");
                 });
