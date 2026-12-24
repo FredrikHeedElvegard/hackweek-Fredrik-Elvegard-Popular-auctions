@@ -44,7 +44,7 @@ function useApiCheck(path: string, auth = false) {
 }
 
 function DevStatus() {
-  const { isSignedIn } = useAuth();
+  const { isSignedIn, getToken } = useAuth();
   const api = useApiCheck("ping");
   const db = useApiCheck("ping/db");
   const user = useApiCheck("ping/auth", true);
@@ -65,6 +65,15 @@ function DevStatus() {
       <p>
         Admin: {admin.status} {admin.detail}
       </p>
+      <button
+        className="mt-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+        onClick={async () => {
+          const token = await getToken({ skipCache: true });
+          await navigator.clipboard.writeText(`Bearer ${token}`);
+        }}
+      >
+        Copy token
+      </button>
     </div>
   );
 }

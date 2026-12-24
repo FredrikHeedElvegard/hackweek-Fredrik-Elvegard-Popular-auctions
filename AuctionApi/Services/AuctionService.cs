@@ -114,12 +114,20 @@ public class AuctionService
     {
         if (auction == null)
             return;
+        if (auction.IsSettled || auction.EndsAt > DateTime.UtcNow)
+            return;
 
         if (auction.CurrentBid == null)
         {
             auction.IsSettled = true;
+            await _auctionRepository.SaveChangesAsync();
             return;
         }
+
+        auction.Item.Owner.Balance += auction.CurrentBid.Value;
+        auction.Item.Owner = auction.CurrentBidder!;
+        auction.IsSettled = true;
+        await _auctionRepository.SaveChangesAsync();
     }
 
     public static AuctionSummaryDto ToSummaryDto(Auction auction)
