@@ -29,7 +29,7 @@ public class AuctionsController : ControllerBase
     }
 
     [HttpPost("items/{itemId:int}")]
-    public async Task<ActionResult<AuctionSummaryDto>> StartAuction(
+    public async Task<ActionResult<AuctionSummaryDtoNew>> StartAuction(
         int itemId,
         StartAuctionRequest request
     )
@@ -52,7 +52,7 @@ public class AuctionsController : ControllerBase
     }
 
     [HttpPost("{auctionId:int}/bids")]
-    public async Task<ActionResult<AuctionSummaryDto>> PlaceBid(
+    public async Task<ActionResult<AuctionSummaryDtoNew>> PlaceBid(
         int auctionId,
         PlaceBidRequest request
     )

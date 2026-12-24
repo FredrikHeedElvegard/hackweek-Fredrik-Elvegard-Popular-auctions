@@ -17,7 +17,7 @@ public enum AuctionError
     OwnItem,
 }
 
-public record AuctionResult(AuctionError Error, AuctionSummaryDto? Auction = null);
+public record AuctionResult(AuctionError Error, AuctionSummaryDtoNew? Auction = null);
 
 public class AuctionService
 {
@@ -65,7 +65,7 @@ public class AuctionService
         );
         await _auctionRepository.SaveChangesAsync();
         var auction = item.Auctions.Last();
-        return new AuctionResult(AuctionError.None, ToSummaryDto(auction));
+        return new AuctionResult(AuctionError.None, ToSummaryDtoNew(auction));
     }
 
     // POST api/auctions/12/bids
@@ -105,7 +105,7 @@ public class AuctionService
 
         await _auctionRepository.SaveChangesAsync();
 
-        return new AuctionResult(AuctionError.None, ToSummaryDto(auction));
+        return new AuctionResult(AuctionError.None, ToSummaryDtoNew(auction));
     }
 
     // Settle-on-read: ItemService calls this for each auction it loads.
