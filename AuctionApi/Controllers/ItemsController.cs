@@ -50,6 +50,12 @@ public class ItemsController : ControllerBase
         return itemDetailsDto;
     }
 
+    [HttpGet("popularity")]
+    public async Task<ActionResult<List<ItemPopularityDto>>> GetPopularity()
+    {
+        return await _itemService.GetPopularityAsync();
+    }
+
     // POST api/items/5/like
     [HttpPost("{id:int}/like")]
     [Authorize]

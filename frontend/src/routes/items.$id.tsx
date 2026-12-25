@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PopularityInfo } from "../components/items/PopularityInfo";
-import { BidHistory } from "../components/auction/BidHistory";
+/* import { PopularityInfo } from "../components/items/PopularityInfo";
+import { BidHistory } from "../components/auction/BidHistory"; */
 import { BidPanel } from "../components/auction/BidPanel";
 import { StartAuctionForm } from "../components/auction/StartAuctionForm";
 import { useItemDetails } from "../customHooks/useItemDetails";
@@ -56,21 +56,23 @@ const ItemDetails = () => {
           )}
           <p>{"Likes: " + item.likeCount}</p>
         </div>
-        <PopularityInfo />
-        <AuctionSummary
-          auctionSummary={
-            auctionSummaries
-              ? auctionSummaries.length > 0
-                ? auctionSummaries[0].itemId == id
-                  ? auctionSummaries[0]
+        {/* <PopularityInfo /> */}
+        <div>
+          <AuctionSummary
+            auctionSummary={
+              auctionSummaries
+                ? auctionSummaries.length > 0
+                  ? auctionSummaries[0].itemId == id
+                    ? auctionSummaries[0]
+                    : null
                   : null
                 : null
-              : null
-          }
-          nowMsSince1970={nowMsSince1970}
-          isSingleItemPage={true}
-          myUserName={meData!.displayName}
-        />
+            }
+            nowMsSince1970={nowMsSince1970}
+            isSingleItemPage={true}
+            myUserName={meData!.displayName}
+          />
+        </div>
         {!item.isMine &&
           auctionSummaries &&
           auctionSummaries[0] &&
@@ -81,7 +83,7 @@ const ItemDetails = () => {
               meData={meData!}
             />
           )}
-        <BidHistory />
+        {/* <BidHistory /> */}
         {item.isMine && !item.auctionSummary && (
           <StartAuctionForm itemId={item.id} />
         )}

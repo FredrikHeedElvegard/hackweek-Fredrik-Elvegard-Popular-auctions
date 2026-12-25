@@ -44,4 +44,9 @@ public class ItemRepository
             .Include(i => i.Owner)
             .FirstOrDefaultAsync(i => i.Id == itemId);
     }
+
+    public async Task<List<int>> GetAllItemIds()
+    {
+        return await _dbContext.Items.Select(i => i.Id).ToListAsync();
+    }
 }

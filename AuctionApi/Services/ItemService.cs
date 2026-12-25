@@ -54,10 +54,19 @@ public class ItemService
             item.Owner.UserName,
             item.Likes.Count,
             item.Likes.Count,
-            GetAuctionSummary(item),
+            null,
             isMine,
             likedByMe
         );
+    }
+
+    // GET api/items/popularity
+    public async Task<List<ItemPopularityDto>> GetPopularityAsync()
+    {
+        var itemIds = await _itemRepository.GetAllItemIds();
+
+        // TODO: replace the random number with a score from bids and views
+        return itemIds.Select(id => new ItemPopularityDto(id, Random.Shared.Next(0, 101))).ToList();
     }
 
     // POST api/items/5/like: false if the item or user doesn't exis
@@ -67,7 +76,7 @@ public class ItemService
         var itemDtos = new List<ItemCardDto>();
         foreach (var item in items)
         {
-            var itemDto = ToCardDto(item, GetAuctionSummary(item));
+            var itemDto = ToCardDto(item);
             itemDtos.Add(itemDto);
         }
         return itemDtos;
@@ -88,17 +97,9 @@ public class ItemService
         );
     }
 
-    private static ItemCardDto ToCardDto(Item item, AuctionSummaryDto? auctionSummary)
+    private static ItemCardDto ToCardDto(Item item)
     {
-        return new ItemCardDto(
-            item.Id,
-            item.Title,
-            item.ImageUrl,
-            item.Owner.UserName,
-            item.Likes.Count,
-            item.Likes.Count,
-            auctionSummary
-        );
+        return new ItemCardDto(item.Id, item.Title, item.ImageUrl, item.Owner.UserName, 0, 0, null);
     }
 
     public async Task<bool> LikeAsync(int itemId, string clerkId)

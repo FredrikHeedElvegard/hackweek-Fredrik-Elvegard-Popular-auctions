@@ -21,3 +21,5 @@ public record ItemDetailsDto(
     bool IsMine,
     bool LikedByMe
 );
+
+public record ItemPopularityDto(int ItemId, int Popularity);
