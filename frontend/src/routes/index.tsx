@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchAllItems } from "../api/fetchAllItems";
 import { ItemCard } from "../components/items/ItemCard";
 import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
+import { useMe } from "../customHooks/useMe";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
@@ -14,6 +15,8 @@ function IndexPage() {
     queryFn: fetchAllItems,
     staleTime: Infinity,
   });
+
+  const { data: meData, isSuccess: meSuccess } = useMe();
 
   const { auctionSummaries, nowMsSince1970 } = useAuctionSummaries(data);
 
@@ -29,12 +32,13 @@ function IndexPage() {
 
   return (
     <>
-      {data && data.length !== 0 && (
+      {data && data.length !== 0 && meData && meSuccess && (
         <div className="grid grid-cols-4 gap-6">
           {data.map((item) => (
             <ItemCard
               key={item.id}
               item={item}
+              belongsToUser={meData.displayName === item.ownerName}
               auctionSummary={
                 auctionSummaries?.find(
                   (summary) => summary.itemId === item.id,

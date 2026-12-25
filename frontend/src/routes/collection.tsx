@@ -26,6 +26,8 @@ function CollectionPage() {
     staleTime: Infinity,
   });
 
+  const { data: meData, isSuccess: meSuccess } = useMe();
+
   const { auctionSummaries, nowMsSince1970 } = useAuctionSummaries(data);
 
   if (!isSignedIn) return <div>Please sign in to view your collection</div>;
@@ -42,12 +44,13 @@ function CollectionPage() {
 
   return (
     <>
-      {data && data.length !== 0 && (
+      {data && data.length !== 0 && meData && meSuccess && (
         <div className="grid grid-cols-4 gap-6">
           {data.map((item) => (
             <ItemCard
               key={item.id}
               item={item}
+              belongsToUser={meData.displayName === item.ownerName}
               auctionSummary={
                 auctionSummaries?.find(
                   (summary) => summary.itemId === item.id,

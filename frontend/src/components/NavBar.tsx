@@ -41,7 +41,7 @@ export const NavBar = () => {
             <h3>
               {data && isSuccess && (
                 <div className="flex gap-6">
-                  <span>User: {data.displayName}</span>
+                  <span>Me: {data.displayName}</span>
                   <span>Balance: {data.balance} kr</span>
                 </div>
               )}

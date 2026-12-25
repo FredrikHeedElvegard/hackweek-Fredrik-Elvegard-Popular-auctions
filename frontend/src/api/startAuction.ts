@@ -1,4 +1,4 @@
-import type { AuctionSummary } from "../types/item";
+import type { AuctionSummaryNew } from "../types/auction";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -11,7 +11,7 @@ export const startAuction = async (
   itemId: number,
   request: StartAuctionRequest,
   token: string,
-): Promise<AuctionSummary> => {
+): Promise<AuctionSummaryNew> => {
   const res = await fetch(`${API_URL}auctions/items/${itemId}`, {
     method: "POST",
     headers: {
@@ -23,6 +23,7 @@ export const startAuction = async (
 
   if (!res.ok) throw new Error(`Failed to start auction (${res.status})`);
 
-  const auctionSummary: AuctionSummary = (await res.json()) as AuctionSummary;
+  const auctionSummary: AuctionSummaryNew =
+    (await res.json()) as AuctionSummaryNew;
   return auctionSummary;
 };

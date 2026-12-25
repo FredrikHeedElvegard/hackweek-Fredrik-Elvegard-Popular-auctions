@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import type {
-  AuctionSummary as AuctionSummaryType,
-  Item,
-} from "../../types/item";
+import type { Item } from "../../types/item";
 import { AuctionSummary } from "../auction/AuctionSummary";
+import type { AuctionSummaryNew as AuctionSummaryType } from "../../types/auction";
 
 export const ItemCard = ({
   item,
+  belongsToUser,
   auctionSummary,
   nowMsSince1970,
 }: {
   item: Item;
+  belongsToUser: boolean;
   auctionSummary: AuctionSummaryType | null;
   nowMsSince1970: number;
 }) => {
@@ -23,7 +23,14 @@ export const ItemCard = ({
       className={`flex flex-col gap-2 rounded-xl border-10 p-3 ${borderColor}`}
     >
       <h3 className="truncate text-lg font-semibold">{item.title}</h3>
-      <p className="truncate">{"Owner: " + item.ownerName}</p>
+      {!belongsToUser && (
+        <p className="truncate">{"Owner: " + item.ownerName}</p>
+      )}
+      {belongsToUser && (
+        <span className="rounded-md bg-mine px-2 py-1 text-sm font-bold text-white">
+          My item
+        </span>
+      )}
       <img
         src={item.imageUrl}
         alt={item.title}

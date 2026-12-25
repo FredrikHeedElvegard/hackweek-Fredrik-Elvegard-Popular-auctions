@@ -130,11 +130,6 @@ public class AuctionService
         await _auctionRepository.SaveChangesAsync();
     }
 
-    public static AuctionSummaryDto ToSummaryDto(Auction auction)
-    {
-        return new AuctionSummaryDto(auction.Id, null, auction.EndsAt);
-    }
-
     public static AuctionSummaryDtoNew ToSummaryDtoNew(Auction auction)
     {
         return new AuctionSummaryDtoNew(

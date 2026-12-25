@@ -10,6 +10,7 @@
   --color-frame: #ea580c;
   --color-auction: #fbbf24;
   --color-notlive: #d6dad4;
+  --color-mine: #5e7d3a;
 }
 
 @layer base {

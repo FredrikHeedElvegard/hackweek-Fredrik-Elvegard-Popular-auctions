@@ -1,4 +1,4 @@
-import type { AuctionSummary as AuctionSummaryType } from "../../types/item";
+import type { AuctionSummaryNew as AuctionSummaryType } from "../../types/auction";
 
 export const AuctionSummary = ({
   auctionSummary,

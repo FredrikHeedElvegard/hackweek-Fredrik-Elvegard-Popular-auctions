@@ -48,7 +48,12 @@ const ItemDetails = () => {
       <div className="flex flex-col gap-3">
         <div>
           <h1>{item.title}</h1>
-          <p>{"Owner: " + item.ownerName}</p>
+          {!item.isMine && <p>"Owner: " + item.ownerName</p>}
+          {item.isMine && (
+            <span className="rounded-md bg-mine px-3 py-1 text-sm font-bold text-white">
+              My item
+            </span>
+          )}
           <p>{"Likes: " + item.likeCount}</p>
         </div>
         <PopularityInfo />
