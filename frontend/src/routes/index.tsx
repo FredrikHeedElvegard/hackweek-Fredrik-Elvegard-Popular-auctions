@@ -4,6 +4,7 @@ import { fetchAllItems } from "../api/fetchAllItems";
 import { ItemCard } from "../components/items/ItemCard";
 import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 import { useMe } from "../customHooks/useMe";
+import { useItemPopularities } from "../customHooks/useItemPopularities";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
@@ -19,6 +20,8 @@ function IndexPage() {
   const { data: meData, isSuccess: meSuccess } = useMe();
 
   const { auctionSummaries, nowMsSince1970 } = useAuctionSummaries(data);
+
+  const { popularities } = useItemPopularities();
 
   if (isLoading) return <div>Loading...</div>;
   if (error)
@@ -43,6 +46,9 @@ function IndexPage() {
                 auctionSummaries?.find(
                   (summary) => summary.itemId === item.id,
                 ) ?? null
+              }
+              popularity={
+                popularities?.find((pop) => pop.itemId === item.id) ?? null
               }
               nowMsSince1970={nowMsSince1970}
             />

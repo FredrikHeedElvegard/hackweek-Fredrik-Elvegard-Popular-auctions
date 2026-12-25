@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { Item } from "../../types/item";
+import type { Item, ItemPopularity } from "../../types/item";
 import { AuctionSummary } from "../auction/AuctionSummary";
 import type { AuctionSummaryNew as AuctionSummaryType } from "../../types/auction";
 
@@ -7,11 +7,13 @@ export const ItemCard = ({
   item,
   belongsToUser,
   auctionSummary,
+  popularity,
   nowMsSince1970,
 }: {
   item: Item;
   belongsToUser: boolean;
   auctionSummary: AuctionSummaryType | null;
+  popularity: ItemPopularity | null;
   nowMsSince1970: number;
 }) => {
   const borderColor = "border-frame"; // Default border color
@@ -42,6 +44,7 @@ export const ItemCard = ({
         isSingleItemPage={false}
         myUserName=""
       />
+      <p>{popularity?.popularity}</p>
     </Link>
   );
 };

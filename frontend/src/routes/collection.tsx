@@ -5,6 +5,7 @@ import { useAuth } from "@clerk/react";
 import { fetchMyItems } from "../api/fetchMyItems";
 import { ItemCard } from "../components/items/ItemCard";
 import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
+import { useItemPopularities } from "../customHooks/useItemPopularities";
 
 export const Route = createFileRoute("/collection")({
   component: CollectionPage,
@@ -29,6 +30,8 @@ function CollectionPage() {
   const { data: meData, isSuccess: meSuccess } = useMe();
 
   const { auctionSummaries, nowMsSince1970 } = useAuctionSummaries(data);
+
+  const { popularities } = useItemPopularities();
 
   if (!isSignedIn) return <div>Please sign in to view your collection</div>;
 
@@ -55,6 +58,9 @@ function CollectionPage() {
                 auctionSummaries?.find(
                   (summary) => summary.itemId === item.id,
                 ) ?? null
+              }
+              popularity={
+                popularities?.find((pop) => pop.itemId === item.id) ?? null
               }
               nowMsSince1970={nowMsSince1970}
             />
