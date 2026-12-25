@@ -25,3 +25,8 @@ export type ItemDetails = {
   isMine: boolean;
   likedByMe: boolean;
 };
+
+export type ItemPopularity = {
+  itemId: number;
+  popularity: number;
+};
