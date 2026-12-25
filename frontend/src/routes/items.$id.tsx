@@ -48,7 +48,7 @@ const ItemDetails = () => {
       <div className="flex flex-col gap-3">
         <div>
           <h1>{item.title}</h1>
-          {!item.isMine && <p>"Owner: " + item.ownerName</p>}
+          {!item.isMine && <p>Owner: {item.ownerName}</p>}
           {item.isMine && (
             <span className="rounded-md bg-mine px-3 py-1 text-sm font-bold text-white">
               My item
@@ -69,6 +69,7 @@ const ItemDetails = () => {
           }
           nowMsSince1970={nowMsSince1970}
           isSingleItemPage={true}
+          myUserName={meData!.displayName}
         />
         {!item.isMine &&
           auctionSummaries &&

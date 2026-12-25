@@ -136,6 +136,7 @@ public class AuctionService
             auction.Id,
             auction.ItemId,
             auction.CurrentBid,
+            auction.CurrentBidder == null ? "" : auction.CurrentBidder.UserName,
             auction.EndsAt
         );
     }

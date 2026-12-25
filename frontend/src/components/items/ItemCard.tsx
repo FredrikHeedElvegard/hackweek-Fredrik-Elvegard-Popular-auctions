@@ -40,6 +40,7 @@ export const ItemCard = ({
         auctionSummary={auctionSummary}
         nowMsSince1970={nowMsSince1970}
         isSingleItemPage={false}
+        myUserName=""
       />
     </Link>
   );

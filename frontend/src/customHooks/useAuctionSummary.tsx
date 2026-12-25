@@ -18,7 +18,20 @@ export const useAuctionSummaries = (items: Item[] | undefined) => {
   } = useQuery({
     queryKey: ["auctionSummaries", itemIds],
     queryFn: async () => {
-      return fetchAuctionSummaries(itemIds!);
+      const newList = await fetchAuctionSummaries(itemIds!);
+      const oldList = queryClient.getQueryData<typeof newList>([
+        "auctionSummaries",
+        itemIds,
+      ]);
+
+      if (oldList && newList.length < oldList.length) {
+        await queryClient.invalidateQueries({ queryKey: ["allItems"] });
+        await queryClient.invalidateQueries({ queryKey: ["myItems"] });
+        await queryClient.invalidateQueries({ queryKey: ["detailedItem"] });
+        queryClient.invalidateQueries({ queryKey: ["me"] });
+      }
+
+      return newList;
     },
     staleTime: Infinity,
     enabled: itemIds !== null,
@@ -27,7 +40,7 @@ export const useAuctionSummaries = (items: Item[] | undefined) => {
   useEffect(() => {
     const timer = setInterval(() => {
       queryClient.invalidateQueries({ queryKey: ["auctionSummaries"] });
-      queryClient.invalidateQueries({ queryKey: ["detailedItem"] });
+      //queryClient.invalidateQueries({ queryKey: ["detailedItem"] });
       setNow(Date.now());
     }, 1000);
     return () => clearInterval(timer);

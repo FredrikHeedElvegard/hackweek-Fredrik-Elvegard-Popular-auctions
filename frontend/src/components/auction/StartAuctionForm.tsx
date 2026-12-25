@@ -5,7 +5,7 @@ import { startAuction } from "../../api/startAuction.ts";
 import { toast } from "react-toastify";
 
 export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
-  const [startPrice, setStartPrice] = useState("100");
+  //const [startPrice, setStartPrice] = useState("100");
   const [durationMinutes, setDurationMinutes] = useState("1");
 
   const { getToken } = useAuth();
@@ -18,7 +18,7 @@ export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
       return startAuction(
         itemId,
         {
-          startPrice: Number(startPrice),
+          startPrice: Number(0),
           durationMinutes: Number(durationMinutes),
         },
         token,
@@ -42,7 +42,7 @@ export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
     >
       <h2>Start auction</h2>
 
-      <label className="flex flex-col gap-1">
+      {/*   <label className="flex flex-col gap-1">
         Start price (kr)
         <input
           type="number"
@@ -53,7 +53,7 @@ export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
           onChange={(e) => setStartPrice(e.target.value)}
           className="rounded-lg border border-muted bg-white p-2"
         />
-      </label>
+      </label> */}
 
       <label className="flex flex-col gap-1">
         Duration
@@ -63,6 +63,7 @@ export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
           className="rounded-lg border border-muted bg-white p-2"
         >
           <option value="1">1 minutes</option>
+          <option value="2">2 minutes</option>
         </select>
       </label>
 

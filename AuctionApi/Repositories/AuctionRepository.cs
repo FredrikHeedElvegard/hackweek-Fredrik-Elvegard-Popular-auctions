@@ -22,7 +22,7 @@ public class AuctionRepository
     public async Task<List<Auction>> GetActiveAuctionsByItemIds(List<int> itemIds)
     {
         return await _dbContext
-            .Auctions.Where(a => itemIds.Contains(a.ItemId) && a.EndsAt > DateTime.UtcNow)
+            .Auctions.Include(a=>a.CurrentBidder).Where(a => itemIds.Contains(a.ItemId) && a.EndsAt > DateTime.UtcNow)
             .ToListAsync();
     }
 

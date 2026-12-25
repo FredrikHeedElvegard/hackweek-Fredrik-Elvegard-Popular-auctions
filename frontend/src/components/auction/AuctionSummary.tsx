@@ -4,10 +4,12 @@ export const AuctionSummary = ({
   auctionSummary,
   nowMsSince1970,
   isSingleItemPage,
+  myUserName,
 }: {
   auctionSummary: AuctionSummaryType | null;
   nowMsSince1970: number;
   isSingleItemPage: boolean;
+  myUserName: string;
 }) => {
   let timeLeft;
   if (auctionSummary) {
@@ -17,6 +19,15 @@ export const AuctionSummary = ({
 
   let textSize = "text-base";
   if (isSingleItemPage) textSize = "text-xl";
+
+  let iAmLatestBidder = false;
+  if (
+    auctionSummary &&
+    auctionSummary.latestBid &&
+    auctionSummary.latestBidder === myUserName
+  )
+    iAmLatestBidder = true;
+
   return (
     <>
       {auctionSummary ? (
@@ -25,6 +36,14 @@ export const AuctionSummary = ({
         >
           <span>Auction: {timeLeft}s</span>
           <span>Latest bid: {auctionSummary.latestBid ?? "No bids"}</span>
+          {isSingleItemPage && auctionSummary.latestBid && !iAmLatestBidder && (
+            <span>Bidder: {auctionSummary.latestBidder}</span>
+          )}
+          {isSingleItemPage && auctionSummary.latestBid && iAmLatestBidder && (
+            <span className="rounded-md bg-mine px-2 py-1 text-sm font-bold text-white">
+              Bidder: Me
+            </span>
+          )}
         </p>
       ) : (
         <p
