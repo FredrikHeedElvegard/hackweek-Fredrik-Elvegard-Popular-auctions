@@ -16,13 +16,30 @@ export const ItemCard = ({
   popularity: ItemPopularity | null;
   nowMsSince1970: number;
 }) => {
-  const borderColor = "border-heat-4"; // Default border color
+  const heatClasses = [
+    "border-7 border-heat-1",
+    "border-7 border-heat-2",
+    "border-8 border-heat-3",
+    "border-8 border-heat-4",
+    "border-9 border-heat-5",
+    "border-10 border-heat-6",
+    "border-10 border-heat-7",
+    "border-12 border-heat-8",
+    "border-13 border-heat-9",
+    "border-15 border-heat-10",
+  ];
+
+  let borderClass = heatClasses[0];
+  if (popularity) {
+    const level = Math.max(1, Math.ceil(popularity.popularity / 10));
+    borderClass = heatClasses[level - 1];
+  }
 
   return (
     <Link
       to="/items/$id"
       params={{ id: item.id.toString() }}
-      className={`flex flex-col gap-2 rounded-xl border-10 bg-card p-3 text-ink shadow-lg transition hover:-translate-y-1 hover:shadow-xl ${borderColor}`}
+      className={`flex flex-col gap-2 rounded-xl ring-2 ring-inset ring-nav/80 bg-card p-3 text-ink shadow-lg transition hover:-translate-y-1 hover:shadow-xl ${borderClass}`}
     >
       <h3 className="truncate text-lg font-semibold">{item.title}</h3>
       {!belongsToUser && (
