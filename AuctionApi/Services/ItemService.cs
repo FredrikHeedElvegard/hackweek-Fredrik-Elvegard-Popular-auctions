@@ -19,6 +19,7 @@ public class ItemService
     {
         _itemRepository = itemRepository;
         _auctionService = auctionService;
+        _userRepository = userRepository;
     }
 
     // GET api/items: everyone, sorted by popularity
