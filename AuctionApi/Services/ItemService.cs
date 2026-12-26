@@ -9,8 +9,13 @@ public class ItemService
 {
     private readonly ItemRepository _itemRepository;
     private readonly AuctionService _auctionService;
+    private readonly UserRepository _userRepository;
 
-    public ItemService(ItemRepository itemRepository, AuctionService auctionService)
+    public ItemService(
+        ItemRepository itemRepository,
+        AuctionService auctionService,
+        UserRepository userRepository
+    )
     {
         _itemRepository = itemRepository;
         _auctionService = auctionService;
@@ -82,24 +87,20 @@ public class ItemService
         return itemDtos;
     }
 
-    private static AuctionSummaryDto? GetAuctionSummary(Item item)
-    {
-        var currentAuction = item.Auctions.LastOrDefault();
-        if (currentAuction == null)
-            return null;
-        if (currentAuction.EndsAt < DateTime.UtcNow)
-            return null;
-
-        return new AuctionSummaryDto(
-            currentAuction.Id,
-            currentAuction.CurrentBid,
-            currentAuction.EndsAt
-        );
-    }
-
     private static ItemCardDto ToCardDto(Item item)
     {
         return new ItemCardDto(item.Id, item.Title, item.ImageUrl, item.Owner.UserName, 0, 0, null);
+    }
+
+    public async Task ReportViewItem(int itemId, string clerkId)
+    {
+        var user = await _userRepository.TryFindUser(clerkId);
+
+        var item = await _itemRepository.GetItemById(itemId);
+        if (user == null || item == null || item.OwnerId == user.Id)
+            return;
+
+        await _itemRepository.AddView(itemId, user.Id);
     }
 
     public async Task<bool> LikeAsync(int itemId, string clerkId)

@@ -14,6 +14,8 @@ public class AppDbContext : DbContext
     public DbSet<Auction> Auctions => Set<Auction>();
     public DbSet<Bid> Bids => Set<Bid>();
 
+    public DbSet<ItemView> ItemViews => Set<ItemView>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<User>().HasIndex(u => u.ClerkId).IsUnique();

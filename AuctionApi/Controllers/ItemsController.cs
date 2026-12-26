@@ -56,6 +56,19 @@ public class ItemsController : ControllerBase
         return await _itemService.GetPopularityAsync();
     }
 
+    [HttpPost("{itemId}/views")]
+    [Authorize]
+    public async Task<IActionResult> ReportViewItem(int itemId)
+    {
+        string? clerkId = User.FindFirst("sub")?.Value;
+        if (clerkId == null)
+        {
+            return Unauthorized();
+        }
+        await _itemService.ReportViewItem(itemId, clerkId);
+        return Created();
+    }
+
     // POST api/items/5/like
     [HttpPost("{id:int}/like")]
     [Authorize]

@@ -49,4 +49,19 @@ public class ItemRepository
     {
         return await _dbContext.Items.Select(i => i.Id).ToListAsync();
     }
+
+    public async Task AddView(int itemId, int userId)
+    {
+        var oneMinuteAgo = DateTime.UtcNow.AddMinutes(-1);
+
+        var recentViews = await _dbContext.ItemViews.CountAsync(v =>
+            v.UserId == userId && v.ItemId == itemId && v.ViewedAt > oneMinuteAgo
+        );
+
+        if (recentViews >= 10)
+            return;
+
+        _dbContext.ItemViews.Add(new ItemView { ItemId = itemId, UserId = userId });
+        await _dbContext.SaveChangesAsync();
+    }
 }
