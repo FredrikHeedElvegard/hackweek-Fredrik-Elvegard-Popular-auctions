@@ -1,21 +1,32 @@
 @import "tailwindcss";
 
-@import "tailwindcss";
-
 @theme {
-  --color-page: #fff7ed;
-  --color-ink: #431407;
-  --color-muted: #7c5a48;
-  --color-accent: #c2410c;
-  --color-frame: #ea580c;
-  --color-auction: #fbbf24;
-  --color-notlive: #d6dad4;
+  /* --color-wood: #5b3a29; */
+  --color-wood: #dcc09c;
+  --color-wood-grain: #523424;
+  --color-nav: #3e2619;
+  --color-cream: #f6ead8;
+  --color-card: #f8eedf;
+  --color-ink: #2b1a12;
+  --color-muted: #6b5444;
+  --color-auction: #e9b949;
+  --color-idle: #ddd3c4;
   --color-mine: #5e7d3a;
+  --color-heat-1: #dcc09c;
+  --color-heat-2: #deb886;
+  --color-heat-3: #e0b070;
+  --color-heat-4: #e1a85b;
+  --color-heat-5: #e3a045;
+  --color-heat-6: #e28b3a;
+  --color-heat-7: #e2762e;
+  --color-heat-8: #dd6329;
+  --color-heat-9: #d45224;
+  --color-heat-10: #c9431f;
 }
 
 @layer base {
   body {
-    @apply bg-page text-ink;
+    @apply bg-wood text-cream;
   }
   h1 {
     @apply text-3xl font-bold;

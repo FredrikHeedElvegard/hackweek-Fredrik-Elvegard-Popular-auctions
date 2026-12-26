@@ -66,7 +66,7 @@ function DevStatus() {
         Admin: {admin.status} {admin.detail}
       </p>
       <button
-        className="mt-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+        className="mt-4 rounded bg-heat-4 px-4 py-2 text-white hover:brightness-110"
         onClick={async () => {
           const token = await getToken({ skipCache: true });
           await navigator.clipboard.writeText(`Bearer ${token}`);

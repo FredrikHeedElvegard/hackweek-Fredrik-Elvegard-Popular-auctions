@@ -37,7 +37,7 @@ const ItemDetails = () => {
 
   return (
     <div className="grid grid-cols-2 gap-6">
-      <div className="rounded-xl border-10 border-frame p-3">
+      <div className="rounded-xl border-10 border-heat-1 bg-card p-3 shadow-lg">
         <img
           src={item.imageUrl}
           alt={item.title}
@@ -45,7 +45,7 @@ const ItemDetails = () => {
         />
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 rounded-xl bg-card p-6 text-ink shadow-lg">
         <div>
           <h1>{item.title}</h1>
           {!item.isMine && <p>Owner: {item.ownerName}</p>}

@@ -16,13 +16,13 @@ export const ItemCard = ({
   popularity: ItemPopularity | null;
   nowMsSince1970: number;
 }) => {
-  const borderColor = "border-frame"; // Default border color
+  const borderColor = "border-heat-4"; // Default border color
 
   return (
     <Link
       to="/items/$id"
       params={{ id: item.id.toString() }}
-      className={`flex flex-col gap-2 rounded-xl border-10 p-3 ${borderColor}`}
+      className={`flex flex-col gap-2 rounded-xl border-10 bg-card p-3 text-ink shadow-lg transition hover:-translate-y-1 hover:shadow-xl ${borderColor}`}
     >
       <h3 className="truncate text-lg font-semibold">{item.title}</h3>
       {!belongsToUser && (

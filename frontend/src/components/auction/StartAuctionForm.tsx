@@ -38,7 +38,7 @@ export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
         e.preventDefault();
         mutate();
       }}
-      className="flex flex-col gap-3 rounded-xl border-2 border-frame p-4"
+      className="flex flex-col gap-3 rounded-xl border-2 border-heat-1 p-4"
     >
       <h2>Start auction</h2>
 
@@ -72,7 +72,7 @@ export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
       <button
         type="submit"
         disabled={isPending}
-        className="cursor-pointer rounded-lg bg-accent px-4 py-2 font-semibold text-white hover:brightness-110 disabled:opacity-50"
+        className="cursor-pointer rounded-lg bg-heat-4 px-4 py-2 font-semibold text-white hover:brightness-110 disabled:opacity-50"
       >
         {isPending ? "Starting..." : "Start auction"}
       </button>

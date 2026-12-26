@@ -54,7 +54,7 @@ export const BidPanel = ({
       <button
         type="submit"
         disabled={isPending}
-        className="cursor-pointer rounded-lg bg-accent p-2 font-semibold text-white disabled:opacity-50"
+        className="cursor-pointer rounded-lg bg-heat-4 p-2 font-semibold text-white hover:brightness-110 disabled:opacity-50"
       >
         {isPending ? "Placing bid..." : "Place bid"}
       </button>

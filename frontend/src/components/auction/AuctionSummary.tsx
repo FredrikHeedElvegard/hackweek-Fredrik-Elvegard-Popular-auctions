@@ -47,7 +47,7 @@ export const AuctionSummary = ({
         </p>
       ) : (
         <p
-          className={`mt-auto flex flex-col items-center gap-1 rounded-lg bg-notlive p-2 ${textSize} font-bold`}
+          className={`mt-auto flex flex-col items-center gap-1 rounded-lg bg-idle p-2 ${textSize} font-bold`}
         >
           Not in auction
         </p>

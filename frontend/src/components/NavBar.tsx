@@ -8,29 +8,29 @@ export const NavBar = () => {
 
   return (
     <>
-      <nav className="bg-ink text-white shadow-md">
+      <nav className="bg-nav text-cream shadow-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
           <Link
             to="/"
-            className="border-b-2 border-transparent py-1 hover:border-white aria-[current=page]:border-accent"
+            className="border-b-2 border-transparent py-1 hover:border-cream aria-[current=page]:border-auction"
           >
             All items
           </Link>
           <Link
             to="/collection"
-            className="border-b-2 border-transparent py-1 hover:border-white aria-[current=page]:border-accent"
+            className="border-b-2 border-transparent py-1 hover:border-cream aria-[current=page]:border-auction"
           >
             My collection
           </Link>
           <Link
             to="/items/new"
-            className="border-b-2 border-transparent py-1 hover:border-white aria-[current=page]:border-accent"
+            className="border-b-2 border-transparent py-1 hover:border-cream aria-[current=page]:border-auction"
           >
             Add Item
           </Link>
           <Link
             to="/dev"
-            className="border-b-2 border-transparent py-1 hover:border-white aria-[current=page]:border-accent"
+            className="border-b-2 border-transparent py-1 hover:border-cream aria-[current=page]:border-auction"
           >
             Dev Checks
           </Link>
@@ -48,12 +48,12 @@ export const NavBar = () => {
             </h3>
             <Show when="signed-out">
               <SignInButton>
-                <button className="cursor-pointer rounded-lg px-4 py-2 font-semibold hover:bg-white/10">
+                <button className="cursor-pointer rounded-lg px-4 py-2 font-semibold hover:bg-cream/10">
                   Sign in
                 </button>
               </SignInButton>
               <SignUpButton>
-                <button className="cursor-pointer rounded-lg bg-accent px-4 py-2 font-semibold hover:brightness-110">
+                <button className="cursor-pointer rounded-lg bg-heat-4 px-4 py-2 font-semibold hover:brightness-110">
                   Sign up
                 </button>
               </SignUpButton>
