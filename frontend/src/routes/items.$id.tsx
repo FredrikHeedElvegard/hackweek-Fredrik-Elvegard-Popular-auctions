@@ -8,6 +8,8 @@ import { AuctionSummary } from "../components/auction/AuctionSummary";
 import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 import type { ItemDetails } from "../types/item";
 import { useMe } from "../customHooks/useMe";
+import { useItemPopularities } from "../customHooks/useItemPopularities";
+import { getBorderClass, heatClasses } from "../utility";
 
 export const Route = createFileRoute("/items/$id")({
   component: () => ItemDetails(),
@@ -25,6 +27,14 @@ const ItemDetails = () => {
     item ? [item] : undefined,
   );
 
+  const { popularities } = useItemPopularities();
+
+  let borderClass = heatClasses[1];
+  if (item)
+    borderClass = getBorderClass(
+      popularities?.find((p) => p.itemId === item.id) ?? null,
+    );
+
   if (isLoading) return <div>Loading...</div>;
   if (error)
     return (
@@ -37,7 +47,9 @@ const ItemDetails = () => {
 
   return (
     <div className="grid grid-cols-2 gap-6">
-      <div className="rounded-xl border-10 border-heat-1 bg-card p-3 shadow-lg">
+      <div
+        className={`flex flex-col gap-2 rounded-xl ring-2 ring-inset ring-nav/80 bg-card p-3 text-ink shadow-lg transition hover:-translate-y-1 hover:shadow-xl ${borderClass}`}
+      >
         <img
           src={item.imageUrl}
           alt={item.title}
