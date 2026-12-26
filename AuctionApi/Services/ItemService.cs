@@ -69,10 +69,7 @@ public class ItemService
     // GET api/items/popularity
     public async Task<List<ItemPopularityDto>> GetPopularityAsync()
     {
-        var itemIds = await _itemRepository.GetAllItemIds();
-
-        // TODO: replace the random number with a score from bids and views
-        return itemIds.Select(id => new ItemPopularityDto(id, Random.Shared.Next(0, 101))).ToList();
+        return await _itemRepository.GetItemPopularities();
     }
 
     // POST api/items/5/like: false if the item or user doesn't exis

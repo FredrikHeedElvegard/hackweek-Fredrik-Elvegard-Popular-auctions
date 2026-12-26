@@ -1,5 +1,6 @@
 using System;
 using AuctionApi.Data;
+using AuctionApi.Dtos;
 using AuctionApi.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -63,5 +64,18 @@ public class ItemRepository
 
         _dbContext.ItemViews.Add(new ItemView { ItemId = itemId, UserId = userId });
         await _dbContext.SaveChangesAsync();
+    }
+
+    public async Task<List<ItemPopularityDto>> GetItemPopularities()
+    {
+        var cutoff = DateTime.UtcNow.AddSeconds(-30);
+
+        return await _dbContext
+            .Items.Select(i => new ItemPopularityDto(
+                i.Id,
+                3 * i.Views.Count(v => v.ViewedAt > cutoff)
+                    + 10 * i.Auctions.SelectMany(a => a.Bids).Count(b => b.PlacedAt > cutoff)
+            ))
+            .ToListAsync();
     }
 }

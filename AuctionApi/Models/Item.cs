@@ -13,4 +13,6 @@ public class Item
 
     public List<Like> Likes { get; set; } = [];
     public List<Auction> Auctions { get; set; } = [];
+
+    public List<ItemView> Views { get; set; } = [];
 }
