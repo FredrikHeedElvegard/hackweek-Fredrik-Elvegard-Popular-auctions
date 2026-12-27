@@ -76,7 +76,6 @@ const ItemDetails = () => {
               My item
             </span>
           )}
-          <p>{"Likes: " + item.likeCount}</p>
         </div>
         {/* <PopularityInfo /> */}
         <div>
