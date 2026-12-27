@@ -5,7 +5,6 @@ import { ItemCard } from "../components/items/ItemCard";
 import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 import { useMe } from "../customHooks/useMe";
 import { useItemPopularities } from "../customHooks/useItemPopularities";
-import { getItemsWithPopularities } from "../itemUtility";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
@@ -33,10 +32,8 @@ function IndexPage() {
       </div>
     );
   if (!popularities) return <div>Still waiting for items to load...</div>;
-  if (!isSuccess)
+  if (!isSuccess || !data)
     return <div>Retrieval of collection failed for an unknown reason</div>;
-
-  const itemsWithPopularities = getItemsWithPopularities(data, popularities);
 
   const clickSortByPopularity = () =>
     queryClient.invalidateQueries({ queryKey: ["allItems"] });
@@ -54,7 +51,7 @@ function IndexPage() {
         </button>
       </div>
       <div className="grid grid-cols-4 gap-6">
-        {itemsWithPopularities.map((item) => (
+        {data.map((item) => (
           <ItemCard
             key={item.id}
             item={item}
@@ -67,14 +64,15 @@ function IndexPage() {
               auctionSummaries?.find((summary) => summary.itemId === item.id) ??
               null
             }
-            popularity={item.popularity}
+            popularity={
+              popularities?.find((pop) => pop.itemId === item.id)?.popularity ??
+              0
+            }
             nowMsSince1970={nowMsSince1970}
           />
         ))}
       </div>
-      {popularities.length === 0 && (
-        <div>There are no items yet on this website</div>
-      )}
+      {data.length === 0 && <div>There are no items yet on this website</div>}
     </>
   );
 }
