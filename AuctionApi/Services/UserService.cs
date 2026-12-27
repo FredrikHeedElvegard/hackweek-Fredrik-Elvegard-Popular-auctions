@@ -21,23 +21,26 @@ public class UserService
     // Used by GET /users/me
     public async Task<MeDto> GetMeAsync(string clerkId, string displayName)
     {
+        var isNewUser = false;
         User? user = await _userRepository.TryFindUser(clerkId);
         if (user == null)
         {
+            isNewUser = true;
             user = new User
             {
                 ClerkId = clerkId,
                 UserName = displayName,
                 Balance = StartingBalance,
-                Items = (await _seedItemClient.GetSeedItems(SeedItemCount)).Select(seedItem => new Item
-                {
-                    Title = seedItem.Title,
-                    ImageUrl = seedItem.ImageUrl
-                }).ToList()
+                Items = (await _seedItemClient.GetSeedItems(SeedItemCount))
+                    .Select(seedItem => new Item
+                    {
+                        Title = seedItem.Title,
+                        ImageUrl = seedItem.ImageUrl,
+                    })
+                    .ToList(),
             };
             await _userRepository.AddUser(user);
         }
-        return new MeDto(user.UserName, user.Balance);
+        return new MeDto(user.UserName, user.Balance, isNewUser);
     }
-
 }
