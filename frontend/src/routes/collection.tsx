@@ -60,7 +60,7 @@ function CollectionPage() {
                 ) ?? null
               }
               popularity={
-                popularities?.find((pop) => pop.itemId === item.id) ?? null
+                popularities?.find((pop) => pop.itemId === item.id)?.popularity ?? 0
               }
               nowMsSince1970={nowMsSince1970}
             />

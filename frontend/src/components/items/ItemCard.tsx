@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { Item, ItemPopularity } from "../../types/item";
+import type { Item } from "../../types/item";
 import { AuctionSummary } from "../auction/AuctionSummary";
 import type { AuctionSummaryNew as AuctionSummaryType } from "../../types/auction";
 import { getPopulairtyClass, popularityTexts } from "../../utility";
@@ -16,7 +16,7 @@ export const ItemCard = ({
   item: Item;
   belongsToUser: boolean;
   auctionSummary: AuctionSummaryType | null;
-  popularity: ItemPopularity | null;
+  popularity: number;
   nowMsSince1970: number;
 }) => {
   const { getToken } = useAuth();
@@ -52,7 +52,7 @@ export const ItemCard = ({
         />
         {popularityClass.heatLevel >= 2 && (
           <span
-            className={`absolute bottom-2 left-2 rounded-md ${popularityClass.colorClass} px-2 py-1 text-sm font-bold text-white shadow-md`}
+            className={`absolute -bottom-1 left-2 rounded-md ${popularityClass.colorClass} px-2 py-1 text-sm font-bold text-white shadow-md`}
           >
             {popularityTexts[popularityClass.heatLevel]}
           </span>

@@ -39,7 +39,8 @@ const ItemDetails = () => {
   if (!isSuccess || !item)
     return <div>Retrieval of item failed for an unknown reason</div>;
 
-  const popularity = popularities?.find((p) => p.itemId === item.id) ?? null;
+  const popularity =
+    popularities?.find((p) => p.itemId === item.id)?.popularity ?? 0;
 
   const popularityClass = getPopulairtyClass(popularity);
 

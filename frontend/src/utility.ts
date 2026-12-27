@@ -1,4 +1,4 @@
-import type { PopularityClass, ItemPopularity } from "./types/item";
+import type { PopularityClass } from "./types/item";
 
 export const popularityTexts = [
   "undefined",
@@ -40,23 +40,13 @@ export const colorClasses = [
   "bg-heat-10",
 ];
 
-export const getPopulairtyClass = (
-  popularity: ItemPopularity | null,
-): PopularityClass => {
-  let popularityClass: PopularityClass = {
-    borderClass: borderClasses[0],
-    colorClass: colorClasses[0],
-    heatLevel: 1,
+export const getPopulairtyClass = (popularity: number): PopularityClass => {
+  const level = Math.max(1, Math.ceil(popularity / 10));
+  const popularityClass = {
+    borderClass: borderClasses[level - 1],
+    colorClass: colorClasses[level - 1],
+    heatLevel: level,
   };
-
-  if (popularity) {
-    const level = Math.max(1, Math.ceil(popularity.popularity / 10));
-    popularityClass = {
-      borderClass: borderClasses[level - 1],
-      colorClass: colorClasses[level - 1],
-      heatLevel: level,
-    };
-  }
 
   return popularityClass;
 };

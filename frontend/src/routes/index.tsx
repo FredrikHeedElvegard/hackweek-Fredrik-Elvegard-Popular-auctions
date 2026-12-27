@@ -5,6 +5,7 @@ import { ItemCard } from "../components/items/ItemCard";
 import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 import { useMe } from "../customHooks/useMe";
 import { useItemPopularities } from "../customHooks/useItemPopularities";
+import { getSortedData } from "../itemUtility";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
@@ -30,36 +31,34 @@ function IndexPage() {
         Error: {error instanceof Error ? error.message : "Unknown error"}
       </div>
     );
+  if (!popularities) return <div>Still waiting for items to load...</div>;
   if (!isSuccess)
     return <div>Retrieval of collection failed for an unknown reason</div>;
 
+  const sortedData = getSortedData(data, popularities);
+
   return (
     <>
-      {data && data.length !== 0 && (
-        <div className="grid grid-cols-4 gap-6">
-          {data.map((item) => (
-            <ItemCard
-              key={item.id}
-              item={item}
-              belongsToUser={
-                meData && meSuccess
-                  ? meData.displayName === item.ownerName
-                  : false
-              }
-              auctionSummary={
-                auctionSummaries?.find(
-                  (summary) => summary.itemId === item.id,
-                ) ?? null
-              }
-              popularity={
-                popularities?.find((pop) => pop.itemId === item.id) ?? null
-              }
-              nowMsSince1970={nowMsSince1970}
-            />
-          ))}
-        </div>
-      )}
-      {data && data.length === 0 && (
+      <div className="grid grid-cols-4 gap-6">
+        {sortedData.map((item) => (
+          <ItemCard
+            key={item.id}
+            item={item}
+            belongsToUser={
+              meData && meSuccess
+                ? meData.displayName === item.ownerName
+                : false
+            }
+            auctionSummary={
+              auctionSummaries?.find((summary) => summary.itemId === item.id) ??
+              null
+            }
+            popularity={item.popularity}
+            nowMsSince1970={nowMsSince1970}
+          />
+        ))}
+      </div>
+      {popularities.length === 0 && (
         <div>There are no items yet on this website</div>
       )}
     </>
