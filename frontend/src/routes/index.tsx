@@ -35,13 +35,17 @@ function IndexPage() {
 
   return (
     <>
-      {data && data.length !== 0 && meData && meSuccess && (
+      {data && data.length !== 0 && (
         <div className="grid grid-cols-4 gap-6">
           {data.map((item) => (
             <ItemCard
               key={item.id}
               item={item}
-              belongsToUser={meData.displayName === item.ownerName}
+              belongsToUser={
+                meData && meSuccess
+                  ? meData.displayName === item.ownerName
+                  : false
+              }
               auctionSummary={
                 auctionSummaries?.find(
                   (summary) => summary.itemId === item.id,

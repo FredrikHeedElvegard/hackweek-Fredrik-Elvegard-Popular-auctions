@@ -94,9 +94,8 @@ public class AuctionService
             return new AuctionResult(AuctionError.InsufficientBalance);
 
         if (auction.CurrentBidder != null)
-        {
             auction.CurrentBidder.Balance += auction.CurrentBid!.Value;
-        }
+
         user.Balance -= request.Amount;
         auction.CurrentBid = request.Amount;
         auction.CurrentBidder = user;
