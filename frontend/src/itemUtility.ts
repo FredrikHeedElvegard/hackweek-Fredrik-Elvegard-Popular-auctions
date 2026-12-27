@@ -14,3 +14,18 @@ export const getSortedData = (
   }
   return [];
 };
+
+export const getItemsWithPopularities = (
+  items: Item[] | undefined,
+  popularities: ItemPopularity[] | undefined,
+): Item[] => {
+  if (items && items.length !== 0 && popularities) {
+    const itemsWithPopularites: Item[] = items.map((i) => ({
+      ...i,
+      popularity: popularities.find((p) => p.itemId === i.id)?.popularity ?? 0,
+    }));
+
+      return itemsWithPopularites;
+  }
+  return [];
+};

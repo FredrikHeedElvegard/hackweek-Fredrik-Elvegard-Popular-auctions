@@ -82,4 +82,25 @@ public class ItemRepository
             ))
             .ToListAsync();
     }
+
+    public async Task<List<Tuple<Item, int>>> GetAllItemsWithPopularity()
+    {
+        var cutoff = DateTime.UtcNow.AddSeconds(-DemoSettings.SecondsPopularityExpires);
+
+        return await _dbContext
+            .Items.Include(i => i.Auctions)
+                .ThenInclude(a => a.CurrentBidder)
+            .Include(i => i.Likes)
+            .Include(i => i.Owner)
+            .Select(i => new Tuple<Item, int>(
+                i,
+                Math.Min(
+                    100,
+                    DemoSettings.PopularityPerView * i.Views.Count(v => v.ViewedAt > cutoff)
+                        + DemoSettings.PopularityPerBid
+                            * i.Auctions.SelectMany(a => a.Bids).Count(b => b.PlacedAt > cutoff)
+                )
+            ))
+            .ToListAsync();
+    }
 }

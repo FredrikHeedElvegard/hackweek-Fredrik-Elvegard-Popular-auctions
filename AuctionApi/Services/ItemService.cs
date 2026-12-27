@@ -25,7 +25,12 @@ public class ItemService
     // GET api/items: everyone, sorted by popularity
     public async Task<List<ItemCardDto>> GetAllAsync()
     {
-        var items = await _itemRepository.GetAllItems();
+        var itemsWithPopularities = await _itemRepository.GetAllItemsWithPopularity();
+        var items = itemsWithPopularities
+            .OrderByDescending(ip => ip.Item2)
+            .Select(ip => ip.Item1)
+            .ToList();
+
         foreach (var item in items)
             await _auctionService.SettleIfEndedAsync(item.Auctions.LastOrDefault());
 
