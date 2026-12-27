@@ -82,7 +82,7 @@ const ItemDetails = () => {
             }
             nowMsSince1970={nowMsSince1970}
             isSingleItemPage={true}
-            myUserName={meData!.displayName}
+            myUserName={meData && isMeInfoSuccess ? meData.displayName : ""}
           />
         </div>
         {!item.isMine &&

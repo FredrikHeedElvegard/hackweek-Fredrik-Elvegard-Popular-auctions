@@ -14,6 +14,10 @@ export const placeBid = async (
     body: JSON.stringify({ amount }),
   });
 
+  if (res.status === 409) {
+    throw new Error("Someone else just bid, please try again");
+  }
+
   if (!res.ok) {
     throw new Error(`Failed to place bid (${res.status})`);
   }
