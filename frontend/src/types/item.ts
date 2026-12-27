@@ -30,3 +30,9 @@ export type ItemPopularity = {
   itemId: number;
   popularity: number;
 };
+
+export type PopularityClass = {
+  borderClass: string;
+  colorClass: string;
+  heatLevel: number;
+};

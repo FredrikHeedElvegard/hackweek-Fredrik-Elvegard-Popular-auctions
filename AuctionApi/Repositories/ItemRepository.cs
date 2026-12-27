@@ -73,9 +73,12 @@ public class ItemRepository
         return await _dbContext
             .Items.Select(i => new ItemPopularityDto(
                 i.Id,
-                DemoSettings.PopularityPerView * i.Views.Count(v => v.ViewedAt > cutoff)
-                    + DemoSettings.PopularityPerBid
-                        * i.Auctions.SelectMany(a => a.Bids).Count(b => b.PlacedAt > cutoff)
+                Math.Min(
+                    100,
+                    DemoSettings.PopularityPerView * i.Views.Count(v => v.ViewedAt > cutoff)
+                        + DemoSettings.PopularityPerBid
+                            * i.Auctions.SelectMany(a => a.Bids).Count(b => b.PlacedAt > cutoff)
+                )
             ))
             .ToListAsync();
     }
