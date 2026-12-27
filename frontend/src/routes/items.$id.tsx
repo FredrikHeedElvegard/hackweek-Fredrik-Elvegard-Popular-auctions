@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-/* import { PopularityInfo } from "../components/items/PopularityInfo";
-import { BidHistory } from "../components/auction/BidHistory"; */
 import { BidPanel } from "../components/auction/BidPanel";
 import { StartAuctionForm } from "../components/auction/StartAuctionForm";
 import { useItemDetails } from "../customHooks/useItemDetails";
@@ -10,6 +8,7 @@ import type { ItemDetails } from "../types/item";
 import { useMe } from "../customHooks/useMe";
 import { useItemPopularities } from "../customHooks/useItemPopularities";
 import { getPopulairtyClass, popularityTexts } from "../utility";
+import WelcomeNewUser from "../components/WelcomeNewUser";
 
 export const Route = createFileRoute("/items/$id")({
   component: () => ItemDetails(),
@@ -43,6 +42,8 @@ const ItemDetails = () => {
     popularities?.find((p) => p.itemId === item.id)?.popularity ?? 0;
 
   const popularityClass = getPopulairtyClass(popularity);
+
+  if (meData && meData.isNewUser) return <WelcomeNewUser />;
 
   return (
     <div className="grid grid-cols-2 gap-6">

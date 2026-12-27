@@ -3,6 +3,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 export type Me = {
   displayName: string;
   balance: number;
+  isNewUser: boolean;
 };
 
 export const fetchMe = async (token: string): Promise<Me> => {

@@ -5,6 +5,7 @@ import { ItemCard } from "../components/items/ItemCard";
 import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 import { useMe } from "../customHooks/useMe";
 import { useItemPopularities } from "../customHooks/useItemPopularities";
+import WelcomeNewUser from "../components/WelcomeNewUser";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
@@ -37,6 +38,8 @@ function IndexPage() {
 
   const clickSortByPopularity = () =>
     queryClient.invalidateQueries({ queryKey: ["allItems"] });
+
+  if (meData && meData.isNewUser) return <WelcomeNewUser />;
 
   return (
     <>

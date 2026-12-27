@@ -6,6 +6,7 @@ import { fetchMyItems } from "../api/fetchMyItems";
 import { ItemCard } from "../components/items/ItemCard";
 import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 import { useItemPopularities } from "../customHooks/useItemPopularities";
+import WelcomeNewUser from "../components/WelcomeNewUser";
 
 export const Route = createFileRoute("/collection")({
   component: CollectionPage,
@@ -45,6 +46,8 @@ function CollectionPage() {
   if (!isSuccess)
     return <div>Retrieval of collection failed for an unknown reason</div>;
 
+  if (meData && meData.isNewUser) return <WelcomeNewUser />;
+
   return (
     <>
       {data && data.length !== 0 && meData && meSuccess && (
@@ -60,7 +63,8 @@ function CollectionPage() {
                 ) ?? null
               }
               popularity={
-                popularities?.find((pop) => pop.itemId === item.id)?.popularity ?? 0
+                popularities?.find((pop) => pop.itemId === item.id)
+                  ?.popularity ?? 0
               }
               nowMsSince1970={nowMsSince1970}
             />
