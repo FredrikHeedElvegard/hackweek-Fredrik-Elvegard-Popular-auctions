@@ -73,6 +73,7 @@ public class AuctionsController : ControllerBase
             AuctionError.NotFound => NotFound(),
             AuctionError.NotOwner => Forbid(),
             AuctionError.InsufficientBalance => Forbid(),
+            AuctionError.BidConflict => Conflict(),
             _ => StatusCode(500, new { error = "Unexpected error" }),
         };
     }

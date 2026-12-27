@@ -1,7 +1,6 @@
-using AuctionApi.Dtos;
 using AuctionApi.Models;
 using AuctionApi.Repositories;
-using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace AuctionApi.Services;
 
@@ -15,6 +14,7 @@ public enum AuctionError
     BidTooLow,
     InsufficientBalance,
     OwnItem,
+    BidConflict,
 }
 
 public record AuctionResult(AuctionError Error, AuctionSummaryDtoNew? Auction = null);
@@ -102,7 +102,14 @@ public class AuctionService
         auction.CurrentBidderId = user.Id;
         auction.Bids.Add(new Bid { Amount = request.Amount, User = user });
 
-        await _auctionRepository.SaveChangesAsync();
+        try
+        {
+            await _auctionRepository.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return new AuctionResult(AuctionError.BidConflict);
+        }
 
         return new AuctionResult(AuctionError.None, ToSummaryDtoNew(auction));
     }
