@@ -59,7 +59,7 @@ public class ItemRepository
             v.UserId == userId && v.ItemId == itemId && v.ViewedAt > oneMinuteAgo
         );
 
-        if (recentViews >= 10)
+        if (recentViews >= DemoSettings.MaxNumberOfViewsPerUserPerItemLastMinute)
             return;
 
         _dbContext.ItemViews.Add(new ItemView { ItemId = itemId, UserId = userId });
@@ -68,13 +68,14 @@ public class ItemRepository
 
     public async Task<List<ItemPopularityDto>> GetItemPopularities()
     {
-        var cutoff = DateTime.UtcNow.AddSeconds(-30);
+        var cutoff = DateTime.UtcNow.AddSeconds(-DemoSettings.SecondsPopularityExpires);
 
         return await _dbContext
             .Items.Select(i => new ItemPopularityDto(
                 i.Id,
-                3 * i.Views.Count(v => v.ViewedAt > cutoff)
-                    + 10 * i.Auctions.SelectMany(a => a.Bids).Count(b => b.PlacedAt > cutoff)
+                DemoSettings.PopularityPerView * i.Views.Count(v => v.ViewedAt > cutoff)
+                    + DemoSettings.PopularityPerBid
+                        * i.Auctions.SelectMany(a => a.Bids).Count(b => b.PlacedAt > cutoff)
             ))
             .ToListAsync();
     }

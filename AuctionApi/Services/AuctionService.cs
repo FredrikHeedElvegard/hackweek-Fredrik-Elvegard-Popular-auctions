@@ -102,6 +102,9 @@ public class AuctionService
         auction.CurrentBidderId = user.Id;
         auction.Bids.Add(new Bid { Amount = request.Amount, User = user });
 
+        if (TestSettings.DelayBidsForTestingConcurrency)
+            await Task.Delay(TestSettings.DelayBidsMiliSeconds);
+
         try
         {
             await _auctionRepository.SaveChangesAsync();
