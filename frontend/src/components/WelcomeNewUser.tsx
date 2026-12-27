@@ -1,7 +1,29 @@
-import React from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 const WelcomeNewUser = () => {
-  return <div>WelcomeNewUser</div>;
+  const queryClient = useQueryClient();
+
+  const handleClick = () => {
+    queryClient.invalidateQueries({ queryKey: ["me"] });
+  };
+  return (
+    <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+      <div className="max-w-md rounded-xl bg-card p-8 text-center text-ink shadow-xl">
+        <h2 className="mb-3 text-2xl font-bold">Welcome!</h2>
+        <p className="mb-6">
+          You've been given three items you can put on auction or keep. You also
+          get 30 000 kr balance to bid with.
+        </p>
+        <button
+          onClick={handleClick}
+          type="button"
+          className="rounded-lg bg-nav px-6 py-3 font-semibold text-cream"
+        >
+          Let's get started!
+        </button>
+      </div>
+    </div>
+  );
 };
 
 export default WelcomeNewUser;
