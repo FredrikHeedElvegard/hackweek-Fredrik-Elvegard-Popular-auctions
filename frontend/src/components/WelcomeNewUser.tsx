@@ -5,6 +5,9 @@ const WelcomeNewUser = ({ username }: { username: string }) => {
 
   const handleClick = () => {
     queryClient.invalidateQueries({ queryKey: ["me"] });
+    queryClient.invalidateQueries({ queryKey: ["allItems"] });
+    queryClient.invalidateQueries({ queryKey: ["myItems"] });
+    queryClient.invalidateQueries({ queryKey: ["detailedItem"] });
   };
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black/50">
