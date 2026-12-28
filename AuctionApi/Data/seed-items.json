@@ -1,92 +1,224 @@
 [
   {
     "title": "Charizard",
+    "description": "Fire-breathing collector favourite with a bright holo shine. Bidding expected to heat up.",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
     "category": "Pokémon"
   },
   {
     "title": "Pikachu",
+    "description": "The face of a franchise. Cheerful, iconic and always in demand.",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
     "category": "Pokémon"
   },
   {
     "title": "Eevee",
+    "description": "Small, fluffy and full of potential. Evolves well in any collection.",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
     "category": "Pokémon"
   },
   {
     "title": "Snorlax",
+    "description": "Heavyweight piece in excellent condition. Has not moved in years.",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
     "category": "Pokémon"
   },
   {
     "title": "Mewtwo",
+    "description": "Rare legendary in mint condition. For the serious collector.",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
     "category": "Pokémon"
   },
   {
     "title": "Sylveon",
+    "description": "Elegant ribbons and a soft pastel finish. A charming addition to any shelf.",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png",
     "category": "Pokémon"
   },
   {
     "title": "Luke Skywalker",
+    "description": "Farm boy turned hero. Lightsaber not included.",
     "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/2/20/LukeTLJ.jpg",
     "category": "Star Wars"
   },
   {
     "title": "R2-D2",
+    "description": "Loyal astromech with a full service history. Beeps included.",
     "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/e/eb/ArtooTFA2-Fathead.png",
     "category": "Star Wars"
   },
   {
     "title": "Darth Vader",
+    "description": "Imposing collector's piece. Heavy breathing comes standard.",
     "imageUrl": "https://vignette.wikia.nocookie.net/fr.starwars/images/3/32/Dark_Vador.jpg",
     "category": "Star Wars"
   },
   {
     "title": "Leia Organa",
+    "description": "Royal provenance and proven leadership. Timeless appeal.",
     "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/f/fc/Leia_Organa_TLJ.png",
     "category": "Star Wars"
   },
   {
     "title": "Chewbacca",
+    "description": "Tall, loyal and slightly shaggy. Excellent co-pilot record.",
     "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/4/48/Chewbacca_TLJ.png",
     "category": "Star Wars"
   },
   {
     "title": "Yoda",
+    "description": "Small in size, enormous in value. A wise investment, this is.",
     "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/d/d6/Yoda_SWSB.png",
     "category": "Star Wars"
   },
   {
     "title": "Mona Lisa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/960px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+    "description": "The most famous smile in art history. Some signs of age.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Mona_Lisa.jpg/960px-Mona_Lisa.jpg",
     "category": "Artwork"
   },
   {
     "title": "Lamborghini Huracán EVO",
+    "description": "V10, sharp lines, low mileage. Turns heads in every parking lot.",
     "imageUrl": "https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/facelift_2019/model_detail/huracan/evo/2022/10_06/over/hura_evo_over_01_m.jpg",
     "category": "Car"
   },
   {
     "title": "Orange-collar shorthair cat",
+    "description": "Alert, photogenic and well groomed. Collar included, attitude extra.",
     "imageUrl": "https://img.magnific.com/free-photo/portrait-beautiful-purebred-pussycat-with-shorthair-orange-collar-neck-sitting-floor-reacting-camera-flash-scared-looking-light-indoor_8353-12551.jpg?w=740&q=80",
     "category": "Animal"
   },
   {
     "title": "Ferrari SF90 Stradale",
+    "description": "Hybrid hypercar in classic red. Fast enough to win any auction.",
     "imageUrl": "https://media.wired.com/photos/5ceeed5b0bdd96c34c6174a3/1:1/w_1800,h_1800,c_limit/01_Ferrari_SF90_03.jpg",
     "category": "Car"
   },
   {
     "title": "A perfectly ordinary stick",
+    "description": "Genuinely ordinary, with no known history. Bidders love it anyway.",
     "imageUrl": "https://static.vecteezy.com/system/resources/thumbnails/049/226/352/small/natural-stick-lying-on-the-ground-in-a-forest-png.png",
     "category": "Nature"
   },
   {
     "title": "3-carat diamond ring",
+    "description": "Brilliant cut on a yellow gold band. A sparkling heirloom piece.",
     "imageUrl": "https://cdn-media.glamira.com/media/product/newgeneration/view/1/sku/Queen-3crt/diamond/diamond-Brillant_AA/stone2/diamond-Brillant_AAA/alloycolour/yellow.jpg",
     "category": "Jewelry"
+  },
+  {
+    "title": "The Starry Night",
+    "description": "Swirling skies over a sleepy village. A museum favourite, now up for grabs.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?width=960",
+    "category": "Artwork"
+  },
+  {
+    "title": "Girl with a Pearl Earring",
+    "description": "One glance over the shoulder, centuries of fans. Pearl in excellent condition.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/1665_Girl_with_a_Pearl_Earring.jpg?width=960",
+    "category": "Artwork"
+  },
+  {
+    "title": "The Great Wave",
+    "description": "Japan's most famous wave. Expect the bidding to make a splash.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tsunami_by_hokusai_19th_century.jpg?width=960",
+    "category": "Artwork"
+  },
+  {
+    "title": "The Kiss",
+    "description": "Gold leaf and romance in one frame. A showstopper for any wall.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg?width=960",
+    "category": "Artwork"
+  },
+  {
+    "title": "Water Lilies",
+    "description": "Calm pond, soft colours, pure Monet. Brings instant peace to any room.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg?width=960",
+    "category": "Artwork"
+  },
+  {
+    "title": "Red panda",
+    "description": "Fluffy tail, curious eyes, zero chill. Adorable beyond reason.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Panda_(24986761703).jpg?width=960",
+    "category": "Animal"
+  },
+  {
+    "title": "Sea otter",
+    "description": "Floats on its back and holds hands while sleeping. Cuteness guaranteed.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sea-otter-morro-bay_13.jpg?width=960",
+    "category": "Animal"
+  },
+  {
+    "title": "Golden retriever",
+    "description": "Loyal, friendly and always happy to see you. Fetch included.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Golden_Retriever-9_(Barras).JPG?width=960",
+    "category": "Animal"
+  },
+  {
+    "title": "Bengal kitten",
+    "description": "Wild looks, playful heart. Will rule your home within a week.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BEN_Bengalian_kitten_(4492540155).jpg?width=960",
+    "category": "Animal"
+  },
+  {
+    "title": "Box of macarons",
+    "description": "Pastel colours, crisp shells, soft centres. Best enjoyed before the auction ends.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Macarons_Marcolini_02.jpg?width=960",
+    "category": "Food"
+  },
+  {
+    "title": "Butter croissant",
+    "description": "Golden, flaky and baked this morning. Price may rise with the smell.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Croissant_(52332513223).jpg?width=960",
+    "category": "Food"
+  },
+  {
+    "title": "Pain au chocolat",
+    "description": "Two bars of chocolate wrapped in buttery layers. Breakfast royalty.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pain_au_chocolat_Luc_Viatour.jpg?width=960",
+    "category": "Food"
+  },
+  {
+    "title": "Fabergé Rose Trellis Egg",
+    "description": "Imperial Easter egg from 1907. Handle with extreme care.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/House_of_Faberg%C3%A9_-_Rose_Trellis_Egg_-_Walters_44501.jpg?width=960",
+    "category": "Jewelry"
+  },
+  {
+    "title": "Vintage Vespa",
+    "description": "Classic Italian scooter with endless style. Roman holiday not included.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Vespa_150_Sprint_V_(2019-09-08_Sp_1777_d2).jpg?width=960",
+    "category": "Vehicle"
+  },
+  {
+    "title": "Monstera plant",
+    "description": "Big glossy leaves and easy to care for. Every living room needs one.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Monstera_deliciosa2.jpg?width=960",
+    "category": "Plant"
+  },
+  {
+    "title": "Red peony",
+    "description": "Lush petals in deep red. Blooms beautifully but briefly, so bid fast.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Paeonia_suffruticosa_red070503B.jpg?width=960",
+    "category": "Plant"
+  },
+  {
+    "title": "Hot air balloon ride",
+    "description": "Sunrise over Cappadocia, seen from the sky. A bucket-list experience.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hot_air_balloons_over_Cappadocia_1.jpg?width=960",
+    "category": "Travel"
+  },
+  {
+    "title": "Vintage Leica M3",
+    "description": "Legendary 1950s film camera. Every click sounds like history.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Leica_M3_mg_3628.jpg?width=960",
+    "category": "Vintage"
+  },
+  {
+    "title": "Porcelain tea set",
+    "description": "Hand-painted chrysanthemums on fine porcelain. Afternoon tea, upgraded.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Five_Piece_Tea_Service_with_Chrysanthemum_Design_LACMA_M.2006.132.10a-i.jpg?width=960",
+    "category": "Home"
   }
 ]

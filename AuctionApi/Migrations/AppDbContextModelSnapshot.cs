@@ -31,6 +31,7 @@ namespace AuctionApi.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int?>("CurrentBid")
+                        .IsConcurrencyToken()
                         .HasColumnType("int");
 
                     b.Property<int?>("CurrentBidderId")
@@ -98,6 +99,10 @@ namespace AuctionApi.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()
@@ -241,7 +246,7 @@ namespace AuctionApi.Migrations
             modelBuilder.Entity("AuctionApi.Models.ItemView", b =>
                 {
                     b.HasOne("AuctionApi.Models.Item", "Item")
-                        .WithMany()
+                        .WithMany("Views")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -286,6 +291,8 @@ namespace AuctionApi.Migrations
                     b.Navigation("Auctions");
 
                     b.Navigation("Likes");
+
+                    b.Navigation("Views");
                 });
 
             modelBuilder.Entity("AuctionApi.Models.User", b =>

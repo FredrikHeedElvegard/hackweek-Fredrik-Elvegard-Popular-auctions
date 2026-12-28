@@ -13,6 +13,7 @@ public record ItemCardDto(
 public record ItemDetailsDto(
     int Id,
     string Title,
+    string Description,
     string ImageUrl,
     string OwnerName,
     int Popularity,

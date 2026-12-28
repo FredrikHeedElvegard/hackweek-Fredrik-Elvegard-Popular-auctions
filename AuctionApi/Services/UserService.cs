@@ -35,6 +35,7 @@ public class UserService
                     .Select(seedItem => new Item
                     {
                         Title = seedItem.Title,
+                        Description = seedItem.Description,
                         ImageUrl = seedItem.ImageUrl,
                     })
                     .ToList(),

@@ -17,6 +17,7 @@ export type Item = {
 export type ItemDetails = {
   id: number;
   title: string;
+  description: string;
   imageUrl: string;
   ownerName: string;
   popularity: number;

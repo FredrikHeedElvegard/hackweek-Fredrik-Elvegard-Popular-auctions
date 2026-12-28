@@ -112,6 +112,7 @@ const ItemDetails = () => {
         {item.isMine && !item.auctionSummary && (
           <StartAuctionForm itemId={item.id} />
         )}
+        <p>{"Description: " + item.description}</p>
       </div>
     </div>
   );

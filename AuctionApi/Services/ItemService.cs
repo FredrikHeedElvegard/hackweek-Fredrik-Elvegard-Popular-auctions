@@ -61,6 +61,7 @@ public class ItemService
         return new ItemDetailsDto(
             itemId,
             item.Title,
+            item.Description,
             item.ImageUrl,
             item.Owner.UserName,
             item.Likes.Count,
