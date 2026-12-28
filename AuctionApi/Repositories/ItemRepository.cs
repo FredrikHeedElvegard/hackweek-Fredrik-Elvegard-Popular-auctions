@@ -28,12 +28,7 @@ public class ItemRepository
 
     public async Task<List<Item>> GetAllItems()
     {
-        return await _dbContext
-            .Items.Include(i => i.Auctions)
-                .ThenInclude(a => a.CurrentBidder)
-            .Include(i => i.Likes)
-            .Include(i => i.Owner)
-            .ToListAsync();
+        return await _dbContext.Items.ToListAsync();
     }
 
     public async Task<Item?> GetItemById(int itemId)

@@ -112,7 +112,14 @@ const ItemDetails = () => {
         {item.isMine && !item.auctionSummary && (
           <StartAuctionForm itemId={item.id} />
         )}
-        <p>{"Description: " + item.description}</p>
+        {item.description && (
+          <div>
+            <h2 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">
+              Description
+            </h2>
+            <p className="leading-relaxed">{item.description}</p>
+          </div>
+        )}
       </div>
     </div>
   );

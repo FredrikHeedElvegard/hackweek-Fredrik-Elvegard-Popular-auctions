@@ -19,15 +19,24 @@ public class SeedItemClient
         )!;
     }
 
-    public async Task<List<SeedItem>> GetSeedItems(int seedItemCount)
+    public async Task<List<SeedItem>> GetSeedItems(List<Item> currentItems, int seedItemCount)
     {
         var random = new Random();
         var selectedSeedItems = new List<SeedItem>();
 
+        var currentItemTitles = currentItems.Select(i => i.Title);
+
+        var availableSeedItems = _seedItems
+            .Where(s => !currentItemTitles.Contains(s.Title))
+            .ToList();
+        if (availableSeedItems.Count < seedItemCount)
+            availableSeedItems = _seedItems.ToList();
+
         for (int i = 0; i < seedItemCount; i++)
         {
-            int index = random.Next(_seedItems.Count);
-            selectedSeedItems.Add(_seedItems[index]);
+            int index = random.Next(availableSeedItems.Count);
+            selectedSeedItems.Add(availableSeedItems[index]);
+            availableSeedItems.RemoveAt(index);
         }
 
         return selectedSeedItems;
