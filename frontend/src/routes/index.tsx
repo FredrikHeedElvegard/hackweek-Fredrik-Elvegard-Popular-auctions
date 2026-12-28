@@ -44,7 +44,8 @@ function IndexPage() {
   const clickSortByPopularity = () =>
     queryClient.invalidateQueries({ queryKey: ["allItems"] });
 
-  if (meData && meData.isNewUser) return <WelcomeNewUser />;
+  if (meData && meData.isNewUser)
+    return <WelcomeNewUser username={meData.displayName} />;
 
   return (
     <>
@@ -52,7 +53,7 @@ function IndexPage() {
         <button
           onClick={clickSortByPopularity}
           type="button"
-          className="rounded-lg bg-nav px-4 py-2 text-sm font-semibold text-cream shadow-md transition hover:bg-nav/85 active:scale-95"
+          className="cursor-pointer rounded-lg bg-nav px-4 py-2 text-sm font-semibold text-cream shadow-md transition hover:bg-nav/85 active:scale-95"
         >
           Sort by popularity
         </button>

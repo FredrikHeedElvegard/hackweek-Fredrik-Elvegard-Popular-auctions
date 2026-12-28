@@ -47,7 +47,8 @@ const ItemDetails = () => {
 
   const popularityClass = getPopulairtyClass(popularity);
 
-  if (meData && meData.isNewUser) return <WelcomeNewUser />;
+  if (meData && meData.isNewUser)
+    return <WelcomeNewUser username={meData.displayName} />;
 
   return (
     <div className="grid grid-cols-2 gap-6">

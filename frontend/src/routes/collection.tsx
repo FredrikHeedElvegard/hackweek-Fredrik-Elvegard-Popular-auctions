@@ -51,7 +51,8 @@ function CollectionPage() {
       </h2>
     );
 
-  if (meData && meData.isNewUser) return <WelcomeNewUser />;
+  if (meData && meData.isNewUser)
+    return <WelcomeNewUser username={meData.displayName} />;
 
   return (
     <>
