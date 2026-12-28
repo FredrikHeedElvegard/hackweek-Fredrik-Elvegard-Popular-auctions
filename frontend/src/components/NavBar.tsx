@@ -46,11 +46,11 @@ export const NavBar = () => {
             <h2>{error && "Error: " + error.message}</h2>
             {data && isSuccess && (
               <div className="flex items-center gap-4">
-                <span className="text-sm text-cream/70">
-                  {"Me: " + data.displayName}
-                </span>
                 <span className="rounded-lg bg-auction px-3 py-1 font-bold text-ink">
                   {data.balance} kr
+                </span>
+                <span className="text-sm text-cream/70">
+                  {"Me: " + data.displayName}
                 </span>
               </div>
             )}
