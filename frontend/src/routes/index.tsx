@@ -49,11 +49,11 @@ function IndexPage() {
 
   return (
     <>
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-3 flex justify-center">
         <button
           onClick={clickSortByPopularity}
           type="button"
-          className="cursor-pointer rounded-lg bg-nav px-4 py-2 text-sm font-semibold text-cream shadow-md transition hover:bg-nav/85 active:scale-95"
+          className="cursor-pointer rounded-lg bg-nav px-3 py-1.5 text-sm font-semibold text-cream shadow-md transition hover:bg-nav/85 active:scale-95"
         >
           Sort by popularity
         </button>
