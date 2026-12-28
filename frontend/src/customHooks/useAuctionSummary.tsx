@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchAuctionSummaries } from "../api/fetchAuctionSummaries";
 import type { Item } from "../types/item.ts";
 import { useEffect, useState } from "react";
+import type { AuctionSummaryNew } from "../types/auction.ts";
 
 export const useAuctionSummaries = (items: Item[] | undefined) => {
   const queryClient = useQueryClient();
@@ -9,6 +10,17 @@ export const useAuctionSummaries = (items: Item[] | undefined) => {
 
   const itemIds =
     items && items.length > 0 ? items.map((item) => item.id) : null;
+
+  const hasLiveAuctionsChanged = (
+    oldList: AuctionSummaryNew[],
+    newList: AuctionSummaryNew[],
+  ): boolean => {
+    if (newList.length !== oldList.length) return false;
+    for (let i = 0; i < oldList.length; i++) {
+      if (!newList.find((a) => a.id === oldList[i].id)) return false;
+    }
+    return true;
+  };
 
   const {
     data: auctionSummaries,
@@ -24,7 +36,7 @@ export const useAuctionSummaries = (items: Item[] | undefined) => {
         itemIds,
       ]);
 
-      if (oldList && newList.length < oldList.length) {
+      if (oldList && newList && hasLiveAuctionsChanged(oldList, newList)) {
         await queryClient.invalidateQueries({ queryKey: ["allItems"] });
         await queryClient.invalidateQueries({ queryKey: ["myItems"] });
         await queryClient.invalidateQueries({ queryKey: ["detailedItem"] });
