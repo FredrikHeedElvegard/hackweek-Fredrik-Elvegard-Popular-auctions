@@ -34,17 +34,22 @@ function CollectionPage() {
 
   const { popularities } = useItemPopularities();
 
-  if (!isSignedIn) return <div>Please sign in to view your collection</div>;
+  if (!isSignedIn)
+    return <h2 className="text-ink">Sign in to view your collection</h2>;
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <h2 className="text-ink">Loading...</h2>;
   if (error)
     return (
-      <div>
+      <h2 className="text-ink">
         Error: {error instanceof Error ? error.message : "Unknown error"}
-      </div>
+      </h2>
     );
   if (!isSuccess)
-    return <div>Retrieval of collection failed for an unknown reason</div>;
+    return (
+      <h2 className="text-ink">
+        Retrieval of collection failed for an unknown reason
+      </h2>
+    );
 
   if (meData && meData.isNewUser) return <WelcomeNewUser />;
 

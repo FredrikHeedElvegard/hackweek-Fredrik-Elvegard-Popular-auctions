@@ -28,15 +28,19 @@ const ItemDetails = () => {
 
   const { popularities } = useItemPopularities();
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <h2 className="text-ink">Loading...</h2>;
   if (error)
     return (
-      <div>
+      <h2 className="text-ink">
         Error: {error instanceof Error ? error.message : "Unknown error"}
-      </div>
+      </h2>
     );
   if (!isSuccess || !item)
-    return <div>Retrieval of item failed for an unknown reason</div>;
+    return (
+      <h2 className="text-ink">
+        Retrieval of item failed for an unknown reason
+      </h2>
+    );
 
   const popularity =
     popularities?.find((p) => p.itemId === item.id)?.popularity ?? 0;
@@ -77,7 +81,6 @@ const ItemDetails = () => {
             </span>
           )}
         </div>
-        {/* <PopularityInfo /> */}
         <div>
           <AuctionSummary
             auctionSummary={

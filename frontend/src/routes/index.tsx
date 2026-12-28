@@ -25,16 +25,21 @@ function IndexPage() {
 
   const { popularities } = useItemPopularities();
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <h2 className="text-ink">Loading...</h2>;
   if (error)
     return (
       <div>
         Error: {error instanceof Error ? error.message : "Unknown error"}
       </div>
     );
-  if (!popularities) return <div>Still waiting for items to load...</div>;
+  if (!popularities)
+    return <h2 className="text-ink">Still waiting for items to load...</h2>;
   if (!isSuccess || !data)
-    return <div>Retrieval of collection failed for an unknown reason</div>;
+    return (
+      <h2 className="text-ink">
+        Retrieval of collection failed for an unknown reason
+      </h2>
+    );
 
   const clickSortByPopularity = () =>
     queryClient.invalidateQueries({ queryKey: ["allItems"] });
