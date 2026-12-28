@@ -18,7 +18,7 @@ export const useMe = () => {
       return data;
     },
     enabled: !!isSignedIn,
-    staleTime: Infinity,
+    refetchInterval: 1000,
   });
 
   return { data, isLoading, error, isSuccess, isSignedIn };

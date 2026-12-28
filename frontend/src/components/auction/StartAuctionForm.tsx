@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useAuth } from "@clerk/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { startAuction } from "../../api/startAuction.ts";
-import { toast } from "react-toastify";
 
 export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
   //const [startPrice, setStartPrice] = useState("100");
@@ -28,7 +27,6 @@ export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
       queryClient.invalidateQueries({ queryKey: ["detailedItem", itemId] });
       queryClient.invalidateQueries({ queryKey: ["allItems"] });
       queryClient.invalidateQueries({ queryKey: ["myItems"] });
-      toast.success("Auction started successfully");
     },
   });
 

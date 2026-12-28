@@ -33,14 +33,14 @@ export const useAuctionSummaries = (items: Item[] | undefined) => {
 
       return newList;
     },
-    staleTime: Infinity,
+    refetchInterval: 1000,
     enabled: itemIds !== null,
   });
 
   useEffect(() => {
     const timer = setInterval(() => {
-      queryClient.invalidateQueries({ queryKey: ["auctionSummaries"] });
-      //queryClient.invalidateQueries({ queryKey: ["detailedItem"] });
+      /*    queryClient.invalidateQueries({ queryKey: ["auctionSummaries"] });
+      queryClient.invalidateQueries({ queryKey: ["me"] }); */
       setNow(Date.now());
     }, 1000);
     return () => clearInterval(timer);

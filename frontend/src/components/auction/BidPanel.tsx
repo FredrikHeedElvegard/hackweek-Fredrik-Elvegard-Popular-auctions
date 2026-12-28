@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "@clerk/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "react-toastify";
 import { placeBid } from "../../api/placeBid.ts";
 import type { Me } from "../../api/fetchMe.ts";
 
@@ -28,7 +27,6 @@ export const BidPanel = ({
       queryClient.invalidateQueries({ queryKey: ["auctionSummaries"] });
       queryClient.invalidateQueries({ queryKey: ["me"] });
       setAmount("");
-      toast.success("Bid placed");
     },
   });
 
