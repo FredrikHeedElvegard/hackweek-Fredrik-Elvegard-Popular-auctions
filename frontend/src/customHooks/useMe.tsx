@@ -18,7 +18,7 @@ export const useMe = () => {
       return data;
     },
     enabled: !!isSignedIn,
-    refetchInterval: 1000,
+    refetchInterval: (query) => (query.state.data?.isNewUser ? false : 1000),
   });
 
   return { data, isLoading, error, isSuccess, isSignedIn };

@@ -28,7 +28,6 @@ export const useAuctionSummaries = (items: Item[] | undefined) => {
         await queryClient.invalidateQueries({ queryKey: ["allItems"] });
         await queryClient.invalidateQueries({ queryKey: ["myItems"] });
         await queryClient.invalidateQueries({ queryKey: ["detailedItem"] });
-        queryClient.invalidateQueries({ queryKey: ["me"] });
       }
 
       return newList;

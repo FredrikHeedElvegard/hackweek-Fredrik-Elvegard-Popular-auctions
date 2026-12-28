@@ -43,7 +43,7 @@ export const AuctionSummary = ({
           {hasBids ? (
             <div className="flex flex-col items-center rounded-lg bg-nav p-2 text-cream">
               <span className="text-xs font-semibold uppercase tracking-wide">
-                Latest bid:
+                Bid:
               </span>
               <span className={`${valueSize} font-bold`}>
                 {auctionSummary.latestBid} kr
@@ -51,7 +51,7 @@ export const AuctionSummary = ({
             </div>
           ) : (
             <div className="flex flex-col items-center rounded-lg bg-idle p-2 text-ink">
-              <span className={`${valueSize} font-bold`}>No bids yet</span>
+              <span className={`${valueSize} font-bold`}>No bids</span>
             </div>
           )}
 

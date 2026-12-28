@@ -82,7 +82,7 @@ public class AuctionService
             return new AuctionResult(AuctionError.NotFound);
         if (user == null)
             return new AuctionResult(AuctionError.NotFound);
-        if (user.Id == auction.Item.Owner.Id)
+        if (user.Id == auction.Item.OwnerId)
             return new AuctionResult(AuctionError.OwnItem);
         if (auction.EndsAt <= DateTime.UtcNow)
             return new AuctionResult(AuctionError.AuctionEnded);
