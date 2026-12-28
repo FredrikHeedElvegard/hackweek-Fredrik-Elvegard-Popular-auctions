@@ -63,7 +63,16 @@ public class AuctionService
                 StartPrice = request.StartPrice,
             }
         );
-        await _auctionRepository.SaveChangesAsync();
+
+        try
+        {
+            await _auctionRepository.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            return new AuctionResult(AuctionError.AlreadyLive);
+        }
+
         var auction = item.Auctions.Last();
         return new AuctionResult(AuctionError.None, ToSummaryDtoNew(auction));
     }
