@@ -18,28 +18,10 @@
     "category": "Pokémon"
   },
   {
-    "title": "Snorlax",
-    "description": "Heavyweight piece in excellent condition. Has not moved in years.",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
-    "category": "Pokémon"
-  },
-  {
     "title": "Mewtwo",
     "description": "Rare legendary in mint condition. For the serious collector.",
     "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
     "category": "Pokémon"
-  },
-  {
-    "title": "Sylveon",
-    "description": "Elegant ribbons and a soft pastel finish. A charming addition to any shelf.",
-    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png",
-    "category": "Pokémon"
-  },
-  {
-    "title": "Luke Skywalker",
-    "description": "Farm boy turned hero. Lightsaber not included.",
-    "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/2/20/LukeTLJ.jpg",
-    "category": "Star Wars"
   },
   {
     "title": "R2-D2",
@@ -57,12 +39,6 @@
     "title": "Leia Organa",
     "description": "Royal provenance and proven leadership. Timeless appeal.",
     "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/f/fc/Leia_Organa_TLJ.png",
-    "category": "Star Wars"
-  },
-  {
-    "title": "Chewbacca",
-    "description": "Tall, loyal and slightly shaggy. Excellent co-pilot record.",
-    "imageUrl": "https://vignette.wikia.nocookie.net/starwars/images/4/48/Chewbacca_TLJ.png",
     "category": "Star Wars"
   },
   {
@@ -84,22 +60,10 @@
     "category": "Car"
   },
   {
-    "title": "Orange-collar shorthair cat",
-    "description": "Alert, photogenic and well groomed. Collar included, attitude extra.",
-    "imageUrl": "https://img.magnific.com/free-photo/portrait-beautiful-purebred-pussycat-with-shorthair-orange-collar-neck-sitting-floor-reacting-camera-flash-scared-looking-light-indoor_8353-12551.jpg?w=740&q=80",
-    "category": "Animal"
-  },
-  {
     "title": "Ferrari SF90 Stradale",
     "description": "Hybrid hypercar in classic red. Fast enough to win any auction.",
     "imageUrl": "https://media.wired.com/photos/5ceeed5b0bdd96c34c6174a3/1:1/w_1800,h_1800,c_limit/01_Ferrari_SF90_03.jpg",
     "category": "Car"
-  },
-  {
-    "title": "A perfectly ordinary stick",
-    "description": "Genuinely ordinary, with no known history. Bidders love it anyway.",
-    "imageUrl": "https://static.vecteezy.com/system/resources/thumbnails/049/226/352/small/natural-stick-lying-on-the-ground-in-a-forest-png.png",
-    "category": "Nature"
   },
   {
     "title": "3-carat diamond ring",
@@ -126,88 +90,10 @@
     "category": "Artwork"
   },
   {
-    "title": "The Kiss",
-    "description": "Gold leaf and romance in one frame. A showstopper for any wall.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg?width=960",
-    "category": "Artwork"
-  },
-  {
-    "title": "Water Lilies",
-    "description": "Calm pond, soft colours, pure Monet. Brings instant peace to any room.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg?width=960",
-    "category": "Artwork"
-  },
-  {
-    "title": "Red panda",
-    "description": "Fluffy tail, curious eyes, zero chill. Adorable beyond reason.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Panda_(24986761703).jpg?width=960",
-    "category": "Animal"
-  },
-  {
-    "title": "Sea otter",
-    "description": "Floats on its back and holds hands while sleeping. Cuteness guaranteed.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sea-otter-morro-bay_13.jpg?width=960",
-    "category": "Animal"
-  },
-  {
-    "title": "Golden retriever",
-    "description": "Loyal, friendly and always happy to see you. Fetch included.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Golden_Retriever-9_(Barras).JPG?width=960",
-    "category": "Animal"
-  },
-  {
-    "title": "Bengal kitten",
-    "description": "Wild looks, playful heart. Will rule your home within a week.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BEN_Bengalian_kitten_(4492540155).jpg?width=960",
-    "category": "Animal"
-  },
-  {
-    "title": "Box of macarons",
-    "description": "Pastel colours, crisp shells, soft centres. Best enjoyed before the auction ends.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Macarons_Marcolini_02.jpg?width=960",
-    "category": "Food"
-  },
-  {
-    "title": "Butter croissant",
-    "description": "Golden, flaky and baked this morning. Price may rise with the smell.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Croissant_(52332513223).jpg?width=960",
-    "category": "Food"
-  },
-  {
-    "title": "Pain au chocolat",
-    "description": "Two bars of chocolate wrapped in buttery layers. Breakfast royalty.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pain_au_chocolat_Luc_Viatour.jpg?width=960",
-    "category": "Food"
-  },
-  {
-    "title": "Fabergé Rose Trellis Egg",
-    "description": "Imperial Easter egg from 1907. Handle with extreme care.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/House_of_Faberg%C3%A9_-_Rose_Trellis_Egg_-_Walters_44501.jpg?width=960",
-    "category": "Jewelry"
-  },
-  {
     "title": "Vintage Vespa",
     "description": "Classic Italian scooter with endless style. Roman holiday not included.",
     "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Vespa_150_Sprint_V_(2019-09-08_Sp_1777_d2).jpg?width=960",
     "category": "Vehicle"
-  },
-  {
-    "title": "Monstera plant",
-    "description": "Big glossy leaves and easy to care for. Every living room needs one.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Monstera_deliciosa2.jpg?width=960",
-    "category": "Plant"
-  },
-  {
-    "title": "Red peony",
-    "description": "Lush petals in deep red. Blooms beautifully but briefly, so bid fast.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Paeonia_suffruticosa_red070503B.jpg?width=960",
-    "category": "Plant"
-  },
-  {
-    "title": "Hot air balloon ride",
-    "description": "Sunrise over Cappadocia, seen from the sky. A bucket-list experience.",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hot_air_balloons_over_Cappadocia_1.jpg?width=960",
-    "category": "Travel"
   },
   {
     "title": "Vintage Leica M3",
@@ -220,5 +106,65 @@
     "description": "Hand-painted chrysanthemums on fine porcelain. Afternoon tea, upgraded.",
     "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Five_Piece_Tea_Service_with_Chrysanthemum_Design_LACMA_M.2006.132.10a-i.jpg?width=960",
     "category": "Home"
+  },
+  {
+    "title": "T206 Honus Wagner card",
+    "description": "The holy grail of baseball cards, printed in 1909. Only a few dozen are known to exist.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Honus_wagner_t206_baseball_card.jpg?width=960",
+    "category": "Collectible"
+  },
+  {
+    "title": "1933 Double Eagle",
+    "description": "A $20 gold coin that was never released. Almost all were melted down, which makes this one legendary.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/NNC-US-1933-G%2420-Saint_Gaudens.jpg?width=960",
+    "category": "Collectible"
+  },
+  {
+    "title": "Penny Black stamp",
+    "description": "The world's first postage stamp, from 1840. Queen Victoria in profile, edges intact.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Penny_black.jpg?width=960",
+    "category": "Collectible"
+  },
+  {
+    "title": "Gutenberg Bible",
+    "description": "Printed with movable type around 1455. The ultimate first edition.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg?width=960",
+    "category": "Book"
+  },
+  {
+    "title": "Shakespeare First Folio",
+    "description": "The first collected edition of Shakespeare's plays, from 1623. Without it, half of them would be lost.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Title_page_William_Shakespeare%27s_First_Folio_1623.jpg?width=960",
+    "category": "Book"
+  },
+  {
+    "title": "Apple I computer",
+    "description": "Hand-built in 1976 by Steve Wozniak. Only about 200 were ever made.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Apple_I.jpg?width=960",
+    "category": "Retro tech"
+  },
+  {
+    "title": "Apple II",
+    "description": "The computer that put Apple on desks everywhere. Still boots like it's 1977.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Apple_II_IMG_4214.jpg?width=960",
+    "category": "Retro tech"
+  },
+  {
+    "title": "Original Game Boy",
+    "description": "The 1989 classic in great condition. Screen free from scratches, Tetris not included.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Game-Boy-Original.jpg?width=960",
+    "category": "Retro tech"
+  },
+  {
+    "title": "Nintendo Entertainment System",
+    "description": "The console that rescued video games in the 80s. Complete with controllers.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/NES-Console-Set.jpg?width=960",
+    "category": "Retro tech"
+  },
+  {
+    "title": "Enigma machine",
+    "description": "World War II cipher machine with all rotors intact. Secret messages sold separately.",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/EnigmaMachine.jpg?width=960",
+    "category": "History"
   }
 ]
