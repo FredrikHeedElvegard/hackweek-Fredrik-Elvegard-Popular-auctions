@@ -15,11 +15,11 @@ export const useAuctionSummaries = (items: Item[] | undefined) => {
     oldList: AuctionSummaryNew[],
     newList: AuctionSummaryNew[],
   ): boolean => {
-    if (newList.length !== oldList.length) return false;
+    if (newList.length !== oldList.length) return true;
     for (let i = 0; i < oldList.length; i++) {
-      if (!newList.find((a) => a.id === oldList[i].id)) return false;
+      if (!newList.find((a) => a.id === oldList[i].id)) return true;
     }
-    return true;
+    return false;
   };
 
   const {

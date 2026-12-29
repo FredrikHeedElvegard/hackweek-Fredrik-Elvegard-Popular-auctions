@@ -6,6 +6,8 @@ import { useAuctionSummaries } from "../customHooks/useAuctionSummary";
 import { useMe } from "../customHooks/useMe";
 import { useItemPopularities } from "../customHooks/useItemPopularities";
 import WelcomeNewUser from "../components/WelcomeNewUser";
+import { keepOrder } from "../keepOrderUtility";
+import type { Item } from "../types/item";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
@@ -15,8 +17,13 @@ function IndexPage() {
   const queryClient = useQueryClient();
   const { data, isLoading, error, isSuccess } = useQuery({
     queryKey: ["allItems"],
-    queryFn: fetchAllItems,
+    queryFn: async () => {
+      const newItems = await fetchAllItems();
+      const oldItems = queryClient.getQueryData<Item[]>(["allItems"]);
+      return oldItems ? keepOrder(oldItems, newItems) : newItems;
+    },
     staleTime: Infinity,
+    gcTime: 20000,
   });
 
   const { data: meData, isSuccess: meSuccess } = useMe();
@@ -42,7 +49,7 @@ function IndexPage() {
     );
 
   const clickSortByPopularity = () =>
-    queryClient.invalidateQueries({ queryKey: ["allItems"] });
+    queryClient.resetQueries({ queryKey: ["allItems"] });
 
   if (meData && meData.isNewUser)
     return <WelcomeNewUser username={meData.displayName} />;

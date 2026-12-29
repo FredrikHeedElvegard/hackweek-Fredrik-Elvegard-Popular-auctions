@@ -62,6 +62,7 @@ export const StartAuctionForm = ({ itemId }: { itemId: number }) => {
         >
           <option value="1">1 minutes</option>
           <option value="2">2 minutes</option>
+          <option value="5">5 minutes</option>
         </select>
       </label>
 
